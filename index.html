@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="300">
+<title>داشبورد قنوات يوتيوب</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0e1014; color: #e8eaf0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; padding: 22px 26px 40px; }
+  .wrap { max-width: 1200px; margin: 0 auto; }
+  header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  h1 { font-size: 26px; font-weight: 700; }
+  h1 .yt { color: #ff5a4e; }
+  .stamp { color: #8a91a3; font-size: 13px; }
+  .totals { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
+  .total { background: #171a21; border: 1px solid #242834; border-radius: 14px; padding: 14px 22px; min-width: 150px; }
+  .total .k { font-size: 26px; font-weight: 700; }
+  .total .l { color: #8a91a3; font-size: 13px; margin-top: 2px; }
+  .best { background: linear-gradient(135deg,#241a10,#171a21); border: 1px solid #4a3a1f; border-radius: 14px; padding: 14px 20px; margin-bottom: 22px; }
+  .best .bl { color: #f5c542; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .best a { color: #e8eaf0; text-decoration: none; font-size: 17px; font-weight: 600; }
+  .best a:hover { text-decoration: underline; }
+  .best .bv { color: #8a91a3; font-size: 13px; margin-top: 4px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 14px; margin-bottom: 26px; }
+  a.card { display: block; background: #171a21; border: 1px solid #242834; border-top: 3px solid var(--acc); border-radius: 14px; padding: 16px 18px; text-decoration: none; color: inherit; transition: transform .08s; }
+  a.card:hover { transform: translateY(-2px); }
+  .cname { font-size: 17px; font-weight: 700; }
+  .chandle { color: #8a91a3; font-size: 12px; margin: 2px 0 12px; direction: ltr; text-align: right; }
+  .kpis { display: flex; justify-content: space-between; }
+  .kpis .k { font-size: 22px; font-weight: 700; }
+  .kpis .l { color: #8a91a3; font-size: 12px; }
+  section.chartbox, section.tbl { background: #171a21; border: 1px solid #242834; border-radius: 14px; padding: 16px 18px; margin-bottom: 20px; }
+  h2 { font-size: 17px; margin-bottom: 12px; }
+  h2 .muted { color: #8a91a3; font-size: 13px; font-weight: 400; }
+  .chip { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-left: 8px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: right; color: #8a91a3; font-size: 12px; font-weight: 600; padding: 6px 8px; border-bottom: 1px solid #242834; }
+  td { padding: 8px; border-bottom: 1px solid #1e222c; vertical-align: middle; }
+  td.rank { color: #8a91a3; width: 34px; }
+  td.views { width: 110px; text-align: left; font-weight: 700; direction: ltr; }
+  td.title a { color: #dfe3ec; text-decoration: none; }
+  td.title a:hover { color: #fff; text-decoration: underline; }
+  .bar { height: 5px; background: #22262f; border-radius: 3px; margin-top: 5px; overflow: hidden; }
+  .fill { height: 100%; border-radius: 3px; }
+  .chart { width: 100%; height: auto; direction: ltr; }
+  .legend { display: flex; gap: 16px; margin-bottom: 8px; direction: rtl; }
+  .leg { font-size: 13px; color: #c3c8d4; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-left: 5px; }
+  .nodata { color: #8a91a3; font-size: 14px; padding: 18px 4px; }
+  footer { color: #5d6373; font-size: 12px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><span class="yt">▶</span> داشبورد القنوات</h1>
+    <div class="stamp">آخر تحديث: 27/11/2026 23:02 (بتوقيت الرياض) · الصفحة تنعش نفسها كل 5 دقائق</div>
+  </header>
+
+  <div class="totals">
+    <div class="total"><div class="k">27,448</div><div class="l">إجمالي المشاهدات</div></div>
+    <div class="total"><div class="k">11</div><div class="l">إجمالي المشتركين</div></div>
+    <div class="total"><div class="k">56</div><div class="l">فيديو منشور</div></div>
+    <div class="total"><div class="k">3</div><div class="l">قنوات</div></div>
+  </div>
+
+  <div class="best">
+    <div class="bl">🏆 أعلى فيديو مشاهدات</div>
+    <a href="https://youtube.com/shorts/E6UzPVkloxw" target="_blank">Sand Painting Reveal: Desert Hawk Hero 🦅 #satisfying #sandart #shorts</a>
+    <div class="bv">1,500 مشاهدة · Satisfying Art Studio</div>
+  </div>
+
+  <div class="cards">
+      <a class="card" href="https://www.youtube.com/@ImpossibleEngineeringEN" target="_blank" style="--acc:#ff5a4e">
+        <div class="cname">Impossible Engineering</div>
+        <div class="chandle">@ImpossibleEngineeringEN</div>
+        <div class="kpis">
+          <div><div class="k">460</div><div class="l">مشاهدة</div></div>
+          <div><div class="k">2</div><div class="l">مشترك</div></div>
+          <div><div class="k">6</div><div class="l">فيديو</div></div>
+        </div>
+      </a>
+      <a class="card" href="https://www.youtube.com/@ImpossibleEngineeringAR" target="_blank" style="--acc:#f5c542">
+        <div class="cname">هندسة المستحيل</div>
+        <div class="chandle">@ImpossibleEngineeringAR</div>
+        <div class="kpis">
+          <div><div class="k">23</div><div class="l">مشاهدة</div></div>
+          <div><div class="k">2</div><div class="l">مشترك</div></div>
+          <div><div class="k">6</div><div class="l">فيديو</div></div>
+        </div>
+      </a>
+      <a class="card" href="https://www.youtube.com/@SilentKindnessStories-c3t" target="_blank" style="--acc:#4ecb8d">
+        <div class="cname">Satisfying Art Studio</div>
+        <div class="chandle">@SilentKindnessStories-c3t</div>
+        <div class="kpis">
+          <div><div class="k">26,965</div><div class="l">مشاهدة</div></div>
+          <div><div class="k">7</div><div class="l">مشترك</div></div>
+          <div><div class="k">44</div><div class="l">فيديو</div></div>
+        </div>
+      </a>
+  </div>
+
+  <section class="chartbox">
+    <h2>📈 إجمالي المشاهدات عبر الوقت</h2>
+    <div class="nodata">الرسم يبدأ يتكوّن مع أول تحديثات قادمة — البيانات تُحفظ من الآن.</div>
+  </section>
+
+  <section class="chartbox">
+    <h2>👥 المشتركون عبر الوقت</h2>
+    <div class="nodata">الرسم يبدأ يتكوّن مع أول تحديثات قادمة — البيانات تُحفظ من الآن.</div>
+  </section>
+
+  
+    <section class="tbl">
+      <h2><span class="chip" style="background:#ff5a4e"></span>Impossible Engineering <span class="muted">— 460 مشاهدة · 2 مشترك</span></h2>
+      <table><thead><tr><th>#</th><th>الفيديو</th><th>المشاهدات</th></tr></thead><tbody>
+        <tr>
+          <td class="rank">1</td>
+          <td class="title"><a href="https://youtube.com/shorts/07eUFqkMAcw" target="_blank">How long would it take to move Mount Everest? 🏔️ 🥇</a><div class="bar"><div class="fill" style="width:100.0%;background:#ff5a4e"></div></div></td>
+          <td class="views">441</td>
+        </tr>
+        <tr>
+          <td class="rank">2</td>
+          <td class="title"><a href="https://youtube.com/shorts/y6wPHDMimvI" target="_blank">How do you drive an Airbus A380 through 21 villages? ✈️</a><div class="bar"><div class="fill" style="width:2.0%;background:#ff5a4e"></div></div></td>
+          <td class="views">9</td>
+        </tr>
+        <tr>
+          <td class="rank">3</td>
+          <td class="title"><a href="https://youtube.com/shorts/RrVUj5Om5N4" target="_blank">What if the Eiffel Tower was meant to be torn down? 🗼</a><div class="bar"><div class="fill" style="width:0.9%;background:#ff5a4e"></div></div></td>
+          <td class="views">4</td>
+        </tr>
+        <tr>
+          <td class="rank">4</td>
+          <td class="title"><a href="https://youtube.com/shorts/nEYEcf_oOpE" target="_blank">How do you move a 672-ton wooden church 5 km? #shorts</a><div class="bar"><div class="fill" style="width:0.7%;background:#ff5a4e"></div></div></td>
+          <td class="views">3</td>
+        </tr>
+        <tr>
+          <td class="rank">5</td>
+          <td class="title"><a href="https://youtube.com/shorts/scahIFxPTWI" target="_blank">What if a whole town had to move for the iron under it? 🏚️</a><div class="bar"><div class="fill" style="width:0.5%;background:#ff5a4e"></div></div></td>
+          <td class="views">2</td>
+        </tr>
+        <tr>
+          <td class="rank">6</td>
+          <td class="title"><a href="https://youtube.com/shorts/2dcZaD0DLX4" target="_blank">How do you save 6,000 wild animals from a rising lake? 🐘</a><div class="bar"><div class="fill" style="width:0.2%;background:#ff5a4e"></div></div></td>
+          <td class="views">1</td>
+        </tr>
+      </tbody></table>
+    </section>
+    <section class="tbl">
+      <h2><span class="chip" style="background:#f5c542"></span>هندسة المستحيل <span class="muted">— 23 مشاهدة · 2 مشترك</span></h2>
+      <table><thead><tr><th>#</th><th>الفيديو</th><th>المشاهدات</th></tr></thead><tbody>
+        <tr>
+          <td class="rank">1</td>
+          <td class="title"><a href="https://youtube.com/shorts/1LNz28eSgxk" target="_blank">كيف تنقل جبل إيفرست من مكانه؟ 🏔️ 🥇</a><div class="bar"><div class="fill" style="width:100.0%;background:#f5c542"></div></div></td>
+          <td class="views">9</td>
+        </tr>
+        <tr>
+          <td class="rank">2</td>
+          <td class="title"><a href="https://youtube.com/shorts/8OnjMZQg9l0" target="_blank">كيف تنقل طيارة إيرباص A380 عبر الطرق العادية؟ ✈️</a><div class="bar"><div class="fill" style="width:55.6%;background:#f5c542"></div></div></td>
+          <td class="views">5</td>
+        </tr>
+        <tr>
+          <td class="rank">3</td>
+          <td class="title"><a href="https://youtube.com/shorts/jCIefEOgeCM" target="_blank">كيف نقلوا كنيسة وزنها 672 طن خمسة كيلومترات؟ ⛪</a><div class="bar"><div class="fill" style="width:33.3%;background:#f5c542"></div></div></td>
+          <td class="views">3</td>
+        </tr>
+        <tr>
+          <td class="rank">4</td>
+          <td class="title"><a href="https://youtube.com/shorts/BmGDIKmJnZU" target="_blank">كيف أنقذ الراديو برج إيفل من الإزالة؟ 🗼</a><div class="bar"><div class="fill" style="width:33.3%;background:#f5c542"></div></div></td>
+          <td class="views">3</td>
+        </tr>
+        <tr>
+          <td class="rank">5</td>
+          <td class="title"><a href="https://youtube.com/shorts/h6lxOtqYGVw" target="_blank">كيف نقلوا مدينة كاملة ميلين جنوب؟ 🏘️</a><div class="bar"><div class="fill" style="width:22.2%;background:#f5c542"></div></div></td>
+          <td class="views">2</td>
+        </tr>
+        <tr>
+          <td class="rank">6</td>
+          <td class="title"><a href="https://youtube.com/shorts/o3O8w_CmLIg" target="_blank">كيف أنقذوا نحو 6000 حيوان من غرق وادي كاريبا؟ 🐘</a><div class="bar"><div class="fill" style="width:11.1%;background:#f5c542"></div></div></td>
+          <td class="views">1</td>
+        </tr>
+      </tbody></table>
+    </section>
+    <section class="tbl">
+      <h2><span class="chip" style="background:#4ecb8d"></span>Satisfying Art Studio <span class="muted">— 26,965 مشاهدة · 7 مشترك</span></h2>
+      <table><thead><tr><th>#</th><th>الفيديو</th><th>المشاهدات</th></tr></thead><tbody>
+        <tr>
+          <td class="rank">1</td>
+          <td class="title"><a href="https://youtube.com/shorts/E6UzPVkloxw" target="_blank">Sand Painting Reveal: Desert Hawk Hero 🦅 #satisfying #sandart #shorts 🥇</a><div class="bar"><div class="fill" style="width:100.0%;background:#4ecb8d"></div></div></td>
+          <td class="views">1,500</td>
+        </tr>
+        <tr>
+          <td class="rank">2</td>
+          <td class="title"><a href="https://youtube.com/shorts/rD9uuSWL-Jk" target="_blank">Wait for the Last Color to Land This Leap 🌸 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:93.3%;background:#4ecb8d"></div></div></td>
+          <td class="views">1,400</td>
+        </tr>
+        <tr>
+          <td class="rank">3</td>
+          <td class="title"><a href="https://youtube.com/shorts/1uv9L--WzLY" target="_blank">This Golden Hammer Hero Took 5 Colors 🔨 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:93.3%;background:#4ecb8d"></div></div></td>
+          <td class="views">1,400</td>
+        </tr>
+        <tr>
+          <td class="rank">4</td>
+          <td class="title"><a href="https://youtube.com/shorts/vom1jt1Vkgo" target="_blank">This Forest Titan Took 4 Colors to Appear 🐗 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:86.7%;background:#4ecb8d"></div></div></td>
+          <td class="views">1,300</td>
+        </tr>
+        <tr>
+          <td class="rank">5</td>
+          <td class="title"><a href="https://youtube.com/shorts/AukzFoBmuYE" target="_blank">❄️ Frost Warden Sand Art Reveal 🧊 So Satisfying! #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:86.7%;background:#4ecb8d"></div></div></td>
+          <td class="views">1,300</td>
+        </tr>
+        <tr>
+          <td class="rank">6</td>
+          <td class="title"><a href="https://youtube.com/shorts/viyMSF15JbY" target="_blank">🛡️ Storm Aegis Sand Art Reveal ⚡ So Satisfying! #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:86.7%;background:#4ecb8d"></div></div></td>
+          <td class="views">1,300</td>
+        </tr>
+        <tr>
+          <td class="rank">7</td>
+          <td class="title"><a href="https://youtube.com/shorts/Zi_MlmbOOPk" target="_blank">This Fox Hero Strikes a Hip Pose in Pink Sand 🦊💪 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:80.0%;background:#4ecb8d"></div></div></td>
+          <td class="views">1,200</td>
+        </tr>
+        <tr>
+          <td class="rank">8</td>
+          <td class="title"><a href="https://youtube.com/shorts/W_gcVA83wQA" target="_blank">Green Sand Builds a Storm Armor Hero ⚡ #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:80.0%;background:#4ecb8d"></div></div></td>
+          <td class="views">1,200</td>
+        </tr>
+        <tr>
+          <td class="rank">9</td>
+          <td class="title"><a href="https://youtube.com/shorts/R82Touow68U" target="_blank">This Hero Carries a Golden Hammer Made of Sand 🔨 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:80.0%;background:#4ecb8d"></div></div></td>
+          <td class="views">1,200</td>
+        </tr>
+        <tr>
+          <td class="rank">10</td>
+          <td class="title"><a href="https://youtube.com/shorts/GHMyGUzdUDY" target="_blank">Can Sand Build a Robot Hero? ⚙️ #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:80.0%;background:#4ecb8d"></div></div></td>
+          <td class="views">1,200</td>
+        </tr>
+        <tr>
+          <td class="rank">11</td>
+          <td class="title"><a href="https://youtube.com/shorts/7PRLKEi06vM" target="_blank">🔥 Ember Wing Sand Art Reveal 🦅 So Satisfying! #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:80.0%;background:#4ecb8d"></div></div></td>
+          <td class="views">1,200</td>
+        </tr>
+        <tr>
+          <td class="rank">12</td>
+          <td class="title"><a href="https://youtube.com/shorts/RidkUlJ5KXs" target="_blank">Lightning Hero Sand Art ⚡ Watch Till the End #satisfying #shorts</a><div class="bar"><div class="fill" style="width:80.0%;background:#4ecb8d"></div></div></td>
+          <td class="views">1,200</td>
+        </tr>
+        <tr>
+          <td class="rank">13</td>
+          <td class="title"><a href="https://youtube.com/shorts/MWDj8qoEfW4" target="_blank">Lava Rock Golem in Sand 🔥 Oddly Satisfying Reveal #shorts</a><div class="bar"><div class="fill" style="width:80.0%;background:#4ecb8d"></div></div></td>
+          <td class="views">1,200</td>
+        </tr>
+        <tr>
+          <td class="rank">14</td>
+          <td class="title"><a href="https://youtube.com/shorts/OAxmfZyoPjc" target="_blank">Lime Sand Gets This Robot Hero Ready for Battle 🤖⚙️ #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:73.3%;background:#4ecb8d"></div></div></td>
+          <td class="views">1,100</td>
+        </tr>
+        <tr>
+          <td class="rank">15</td>
+          <td class="title"><a href="https://youtube.com/shorts/L3u-x12DsQk" target="_blank">Ice Armor Hero Raises His Fist From Blue Sand ❄️✊ #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:73.3%;background:#4ecb8d"></div></div></td>
+          <td class="views">1,100</td>
+        </tr>
+        <tr>
+          <td class="rank">16</td>
+          <td class="title"><a href="https://youtube.com/shorts/kEa6JxNXSOA" target="_blank">Pink Sand Turns Into a Fox Hero 🦊 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:73.3%;background:#4ecb8d"></div></div></td>
+          <td class="views">1,100</td>
+        </tr>
+        <tr>
+          <td class="rank">17</td>
+          <td class="title"><a href="https://youtube.com/shorts/UdniDwQ8V7A" target="_blank">Blue Sand Builds an Ice Armor Hero in a Victory Pose ❄️✊ #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:66.7%;background:#4ecb8d"></div></div></td>
+          <td class="views">1,000</td>
+        </tr>
+        <tr>
+          <td class="rank">18</td>
+          <td class="title"><a href="https://youtube.com/shorts/X8zmVhl3Rtc" target="_blank">Red and Orange Sand Light Up a Phoenix Hero 🔥 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:66.7%;background:#4ecb8d"></div></div></td>
+          <td class="views">1,000</td>
+        </tr>
+        <tr>
+          <td class="rank">19</td>
+          <td class="title"><a href="https://youtube.com/shorts/f8NlxilS8OI" target="_blank">Watch This Boar Titan Flex Out of Sand 🐗💪 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:66.7%;background:#4ecb8d"></div></div></td>
+          <td class="views">1,000</td>
+        </tr>
+        <tr>
+          <td class="rank">20</td>
+          <td class="title"><a href="https://youtube.com/shorts/LJhUxzEi3P0" target="_blank">Nobody Expected a Gecko Under the Glue 🦎 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:59.9%;background:#4ecb8d"></div></div></td>
+          <td class="views">898</td>
+        </tr>
+        <tr>
+          <td class="rank">21</td>
+          <td class="title"><a href="https://youtube.com/shorts/0o9Tr6m5nX4" target="_blank">One Horn Gives This Hero Away 🦏 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:59.1%;background:#4ecb8d"></div></div></td>
+          <td class="views">886</td>
+        </tr>
+        <tr>
+          <td class="rank">22</td>
+          <td class="title"><a href="https://youtube.com/shorts/8MkSiBi6ZYM" target="_blank">Guess the Hero Before the Mane Lands 🦁 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:58.9%;background:#4ecb8d"></div></div></td>
+          <td class="views">883</td>
+        </tr>
+        <tr>
+          <td class="rank">23</td>
+          <td class="title"><a href="https://youtube.com/shorts/bNLVBT3KWBw" target="_blank">Can Sand Make an Archer? 🏹 Satisfying Reveal #sandart #satisfying #shorts</a><div class="bar"><div class="fill" style="width:49.9%;background:#4ecb8d"></div></div></td>
+          <td class="views">748</td>
+        </tr>
+        <tr>
+          <td class="rank">24</td>
+          <td class="title"><a href="https://youtube.com/shorts/aagPbS1HbXo" target="_blank">Gearhart Sand Art Reveal ⚙️ Watch the Gears Appear #satisfying #sandart</a><div class="bar"><div class="fill" style="width:8.1%;background:#4ecb8d"></div></div></td>
+          <td class="views">121</td>
+        </tr>
+        <tr>
+          <td class="rank">25</td>
+          <td class="title"><a href="https://youtube.com/shorts/dhiSL42BMbo" target="_blank">Turquoise Sand Draws an Ocean Archer 🏹 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:5.0%;background:#4ecb8d"></div></div></td>
+          <td class="views">75</td>
+        </tr>
+        <tr>
+          <td class="rank">26</td>
+          <td class="title"><a href="https://youtube.com/shorts/9FM6PUc02TM" target="_blank">Green Sand Folds This Storm Hero&#x27;s Arms Across His Armor ⚡ #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:4.1%;background:#4ecb8d"></div></div></td>
+          <td class="views">61</td>
+        </tr>
+        <tr>
+          <td class="rank">27</td>
+          <td class="title"><a href="https://youtube.com/shorts/W0DBjBkyub4" target="_blank">Blink and You&#x27;ll Miss the Hammerhead 🦈 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:2.9%;background:#4ecb8d"></div></div></td>
+          <td class="views">44</td>
+        </tr>
+        <tr>
+          <td class="rank">28</td>
+          <td class="title"><a href="https://youtube.com/shorts/1bIGxhAUMOo" target="_blank">Can Sand Build a Golden Scarab?</a><div class="bar"><div class="fill" style="width:2.4%;background:#4ecb8d"></div></div></td>
+          <td class="views">36</td>
+        </tr>
+        <tr>
+          <td class="rank">29</td>
+          <td class="title"><a href="https://youtube.com/shorts/G4vLZ3mXnew" target="_blank">Who Is Hiding Under This Red Sand? 🦂 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:2.3%;background:#4ecb8d"></div></div></td>
+          <td class="views">34</td>
+        </tr>
+        <tr>
+          <td class="rank">30</td>
+          <td class="title"><a href="https://youtube.com/shorts/AFHrAJrcVuc" target="_blank">Lightning Armor Hero Thrusts His Fist to the Sky in Sand ⚡ #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:2.3%;background:#4ecb8d"></div></div></td>
+          <td class="views">34</td>
+        </tr>
+        <tr>
+          <td class="rank">31</td>
+          <td class="title"><a href="https://youtube.com/shorts/iKFGqhxaD3U" target="_blank">Count the Quills Before He Vanishes 🦔 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:2.1%;background:#4ecb8d"></div></div></td>
+          <td class="views">32</td>
+        </tr>
+        <tr>
+          <td class="rank">32</td>
+          <td class="title"><a href="https://youtube.com/shorts/-QByRy9fH-c" target="_blank">🌸 Iron Bloom Sand Art Reveal 🌿 So Satisfying! #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:2.1%;background:#4ecb8d"></div></div></td>
+          <td class="views">32</td>
+        </tr>
+        <tr>
+          <td class="rank">33</td>
+          <td class="title"><a href="https://youtube.com/shorts/ANwrPTqRNCk" target="_blank">How Many Pours Until the Horns? 🐏 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:1.9%;background:#4ecb8d"></div></div></td>
+          <td class="views">28</td>
+        </tr>
+        <tr>
+          <td class="rank">34</td>
+          <td class="title"><a href="https://youtube.com/shorts/teMmPUhdPcE" target="_blank">🗡️ Cobalt Lancer Sand Art 🔥 Watch the Glowing Blade Appear #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:1.7%;background:#4ecb8d"></div></div></td>
+          <td class="views">25</td>
+        </tr>
+        <tr>
+          <td class="rank">35</td>
+          <td class="title"><a href="https://youtube.com/shorts/odkrKqYA4sE" target="_blank">This Phoenix Hero Punches Forward in Teal Sand 🔥 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:1.6%;background:#4ecb8d"></div></div></td>
+          <td class="views">24</td>
+        </tr>
+        <tr>
+          <td class="rank">36</td>
+          <td class="title"><a href="https://youtube.com/shorts/X6Q8GL8T08c" target="_blank">Golden Sand Plants This Hero&#x27;s Hammer in the Ground 🔨 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:1.3%;background:#4ecb8d"></div></div></td>
+          <td class="views">20</td>
+        </tr>
+        <tr>
+          <td class="rank">37</td>
+          <td class="title"><a href="https://youtube.com/shorts/-Q0EqCENivc" target="_blank">Green Sand Builds a Lightning Hero ⚡ #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:1.2%;background:#4ecb8d"></div></div></td>
+          <td class="views">18</td>
+        </tr>
+        <tr>
+          <td class="rank">38</td>
+          <td class="title"><a href="https://youtube.com/shorts/UOiXjolZNbo" target="_blank">This Spiral Hero Starts as a Pencil Sketch #satisfying #art #shorts</a><div class="bar"><div class="fill" style="width:1.1%;background:#4ecb8d"></div></div></td>
+          <td class="views">17</td>
+        </tr>
+        <tr>
+          <td class="rank">39</td>
+          <td class="title"><a href="https://youtube.com/shorts/55EldSmDjg8" target="_blank">Turquoise Sand Builds an Ocean Archer With a Fist on His Hip 🏹 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:0.8%;background:#4ecb8d"></div></div></td>
+          <td class="views">12</td>
+        </tr>
+        <tr>
+          <td class="rank">40</td>
+          <td class="title"><a href="https://youtube.com/shorts/u7LyXDByoOU" target="_blank">Pink Sand Lifts This Fox Hero&#x27;s Fists to the Sky 🦊✊ #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:0.8%;background:#4ecb8d"></div></div></td>
+          <td class="views">12</td>
+        </tr>
+        <tr>
+          <td class="rank">41</td>
+          <td class="title"><a href="https://youtube.com/shorts/GedDG0GVQJw" target="_blank">This Owl Hero Only Appears at Midnight 🦉 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:0.7%;background:#4ecb8d"></div></div></td>
+          <td class="views">11</td>
+        </tr>
+        <tr>
+          <td class="rank">42</td>
+          <td class="title"><a href="https://youtube.com/shorts/2V91GQMvXJM" target="_blank">Yellow Scales First, Then the Hood 🐍 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:0.7%;background:#4ecb8d"></div></div></td>
+          <td class="views">10</td>
+        </tr>
+        <tr>
+          <td class="rank">43</td>
+          <td class="title"><a href="https://youtube.com/shorts/8YbWhkUYd_U" target="_blank">This Robot Hero Raises a Fist and Plants One on His Hip 🤖⚙️ #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:0.1%;background:#4ecb8d"></div></div></td>
+          <td class="views">2</td>
+        </tr>
+        <tr>
+          <td class="rank">44</td>
+          <td class="title"><a href="https://youtube.com/shorts/E1SFskFYQNc" target="_blank">Rust-Orange Sand Reveals a Boar Warrior Ready to Fight 🐗🔥 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:0.1%;background:#4ecb8d"></div></div></td>
+          <td class="views">2</td>
+        </tr>
+      </tbody></table>
+    </section>
+
+  <footer>تُحدَّث الأرقام تلقائياً كل ساعة من بيانات يوتيوب العامة.</footer>
+</div>
+</body>
+</html>
