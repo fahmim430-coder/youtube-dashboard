@@ -7,829 +7,270 @@
 <title>داشبورد قنوات يوتيوب</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#f5f5f7;color:#1d1d1f;font-family:-apple-system,"SF Pro Text","SF Arabic","Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;padding:0 clamp(16px,4vw,72px) 72px;-webkit-font-smoothing:antialiased}
-.wrap{max-width:none;margin:0 auto}
-header{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:clamp(40px,7vw,96px) 0 clamp(24px,4vw,48px)}
-h1{font-size:clamp(40px,6.4vw,76px);font-weight:700;letter-spacing:-.035em;line-height:1.05}
-h1 .yt{color:#ff3b30}
-.stamp{color:#6e6e73;font-size:15px}
-.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:16px}
-.total,.best,section.chartbox,section.tbl{background:#fff;border:0;border-radius:28px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.05)}
-.total{padding:28px 26px;min-width:0}
-.total .k{font-size:clamp(38px,4.4vw,58px);font-weight:700;letter-spacing:-.035em;line-height:1.05}
-.total .l{color:#6e6e73;font-size:15px;margin-top:6px;font-weight:500}
-.best{padding:28px 32px;margin-bottom:16px;background:#1d1d1f;color:#fff}
-.best .bl{color:#ffd60a;font-size:14px;font-weight:600;margin-bottom:8px}
-.best a{color:#fff;text-decoration:none;font-size:clamp(20px,2.4vw,30px);font-weight:600;letter-spacing:-.02em;line-height:1.25}
-.best a:hover{text-decoration:underline}
-.best .bv{color:#a1a1a6;font-size:15px;margin-top:8px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:16px}
-a.card{display:block;background:#fff;border:0;border-radius:28px;padding:28px;text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.05);transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden}
-a.card:before{content:"";position:absolute;inset-inline:0;top:0;height:4px;background:var(--acc)}
-a.card:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(0,0,0,.05),0 22px 48px rgba(0,0,0,.12)}
-.cname{font-size:22px;font-weight:600;letter-spacing:-.02em}
-.chandle{color:#6e6e73;font-size:14px;margin:4px 0 20px;direction:ltr;text-align:right}
-.kpis{display:flex;justify-content:space-between;gap:8px}
-.kpis .k{font-size:30px;font-weight:700;letter-spacing:-.03em}
-.kpis .l{color:#6e6e73;font-size:13px}
-section.chartbox,section.tbl{padding:clamp(22px,3.2vw,44px);margin-bottom:16px}
-h2{font-size:clamp(24px,3vw,36px);font-weight:700;letter-spacing:-.03em;margin-bottom:16px}
-h2 .muted{color:#6e6e73;font-size:15px;font-weight:400}
-.chip{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:8px}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:#eef0f6;color:#1d1d1f;font-family:-apple-system,"SF Pro Text","SF Arabic","Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(160deg,#f6f7fb,#eaedf6)}
+.bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 22s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:46vw;height:46vw;background:#b9d4ff;top:-12vw;right:-8vw}
+.bg i:nth-child(2){width:40vw;height:40vw;background:#ffd3e0;bottom:-10vw;left:-8vw;animation-delay:-7s}
+.bg i:nth-child(3){width:34vw;height:34vw;background:#c9f3e0;top:38%;left:30%;animation-delay:-13s;opacity:.4}
+@keyframes drift{to{transform:translate(4vw,3vw) scale(1.12)}}
+.glass{background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(24px) saturate(1.7);backdrop-filter:blur(24px) saturate(1.7);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(30,40,90,.05),0 12px 36px rgba(30,40,90,.08);border-radius:26px}
+.app{display:grid;grid-template-columns:236px 1fr;gap:20px;max-width:1360px;margin:0 auto;padding:20px}
+.side{position:sticky;top:20px;align-self:start;height:calc(100vh - 40px);display:flex;flex-direction:column;padding:22px 16px}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 22px}
+.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#ff6a5e,#ff3b30);color:#fff;display:grid;place-items:center;font-size:16px;box-shadow:0 6px 16px rgba(255,59,48,.35)}
+.bt{font-size:18px;font-weight:700;letter-spacing:-.02em}.bs{font-size:12px;color:#6e6e73;margin-top:2px}
+nav{display:flex;flex-direction:column;gap:4px}
+nav a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;color:#3a3a3c;text-decoration:none;font-size:15px;font-weight:500;transition:background .25s,color .25s}
+nav a i{width:8px;height:8px;border-radius:50%;background:#c7c7cc;transition:background .25s,transform .25s}
+nav a:hover{background:rgba(255,255,255,.7)}
+nav a.on{background:rgba(255,255,255,.9);color:#0a58ca;box-shadow:0 2px 10px rgba(30,40,90,.08)}
+nav a.on i{background:#30c48d;transform:scale(1.25)}
+.sfoot{margin-top:auto;font-size:12px;color:#6e6e73;display:flex;align-items:center;gap:8px;padding:8px}
+.pulse{width:8px;height:8px;border-radius:50%;background:#30c48d;box-shadow:0 0 0 0 rgba(48,196,141,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(48,196,141,0)}100%{box-shadow:0 0 0 0 rgba(48,196,141,0)}}
+main{min-width:0;display:flex;flex-direction:column;gap:30px;padding-bottom:30px}
+.hero{padding-top:8px}
+h1{font-size:clamp(32px,4.6vw,54px);font-weight:700;letter-spacing:-.035em;line-height:1.1}
+.sub{color:#6e6e73;font-size:16px;margin:8px 0 22px}
+h2{font-size:clamp(24px,3vw,32px);font-weight:700;letter-spacing:-.03em;margin-bottom:14px}
+h3{font-size:18px;font-weight:650;letter-spacing:-.02em;margin-bottom:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h3 small{color:#6e6e73;font-size:13px;font-weight:400}
+.ask{display:flex;gap:8px;padding:8px;border-radius:20px;max-width:760px}
+.ask input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:16px;padding:12px 14px;color:#1d1d1f;outline:none}
+.ask button{border:0;background:#0a84ff;color:#fff;font:inherit;font-weight:600;padding:0 22px;border-radius:14px;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 6px 16px rgba(10,132,255,.35)}
+.ask button:hover{transform:translateY(-1px)}
+.qchips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.qchips button{border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font:inherit;font-size:13px;color:#3a3a3c;padding:7px 14px;border-radius:980px;cursor:pointer;transition:background .2s,transform .2s}
+.qchips button:hover{background:#fff;transform:translateY(-1px)}
+.answer{max-width:760px;margin-top:12px;padding:16px 20px;font-size:16px;line-height:1.7;animation:rise .45s both}
+.answer b{font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.kpi{padding:22px 22px 18px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.kpi b{font-size:clamp(30px,3.2vw,44px);font-weight:700;letter-spacing:-.035em;line-height:1.05;direction:ltr;text-align:right}
+.kpi span{color:#3a3a3c;font-size:14px;font-weight:500;margin-top:4px}
+.kpi em{font-style:normal;color:#86868b;font-size:12px}
+.up{color:#1f9d6b}.down{color:#e5484d}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-bottom:14px}
+a.card{display:block;padding:22px;text-decoration:none;color:inherit;position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s}
+a.card:before{content:"";position:absolute;inset-inline:0;top:0;height:3px;background:var(--acc);opacity:.9}
+a.card:hover{transform:translateY(-5px);box-shadow:inset 0 1px 0 #fff,0 2px 4px rgba(30,40,90,.06),0 24px 50px rgba(30,40,90,.14)}
+.ctop{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.tag{display:inline-block;min-width:42px;text-align:center;font-size:11px;font-weight:700;color:#fff;padding:5px 9px;border-radius:9px;letter-spacing:.02em;direction:ltr;flex:none}
+.cname{font-size:18px;font-weight:650;letter-spacing:-.02em}.chandle{font-size:12px;color:#86868b;direction:ltr;text-align:right}
+.cbig{font-size:38px;font-weight:700;letter-spacing:-.035em;direction:ltr;text-align:right;line-height:1.05}
+.clabel{font-size:13px;color:#6e6e73;margin-bottom:14px}
+.crow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;border-top:1px solid rgba(0,0,0,.07);padding-top:14px}
+.crow div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.crow b{font-size:16px;font-weight:700;direction:ltr;text-align:right}
+.crow span{font-size:11px;color:#86868b}
+.streak{padding:22px}
+.grow{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.gl{width:46px;font-size:11px;font-weight:700;color:#6e6e73;direction:ltr;text-align:right;flex:none}
+.gcells{display:grid;grid-template-columns:repeat(14,1fr);gap:5px;flex:1}
+.cell{aspect-ratio:1;border-radius:7px;display:block;animation:pop .5s both}
+.cell.na{background:transparent;border:1px dashed rgba(0,0,0,.12)}
+.gcells .cell:nth-child(n){animation-delay:calc(var(--i,0)*18ms)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.queue{padding:10px 14px}
+.qrow{display:flex;align-items:center;gap:12px;padding:13px 6px;border-bottom:1px solid rgba(0,0,0,.06);text-decoration:none;color:inherit;transition:background .2s;border-radius:12px}
+.qrow:last-of-type{border-bottom:0}
+.qrow:hover{background:rgba(255,255,255,.6)}
+.qt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.qtime{color:#6e6e73;font-size:14px;direction:ltr;flex:none}
+.st{font-size:12px;font-weight:600;padding:5px 12px;border-radius:980px;flex:none}
+.st.ok{background:rgba(48,196,141,.16);color:#14825a}
+.hid{display:none}.open .hid{display:flex}.open tr.hid{display:table-row}
+.more{display:block;margin:10px auto 6px;border:0;background:rgba(10,132,255,.1);color:#0a58ca;font:inherit;font-size:14px;font-weight:600;padding:9px 20px;border-radius:980px;cursor:pointer;transition:background .2s}
+.more:hover{background:rgba(10,132,255,.18)}
+.chartbox{padding:22px;margin-bottom:14px}
+.chart{width:100%;height:auto;direction:ltr;display:block}
+.chart line{stroke:rgba(0,0,0,.08)}.chart text{fill:#86868b;font-size:11px}
+.ln{stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw 1.8s .2s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.leg{font-size:13px;color:#3a3a3c;display:flex;align-items:center;gap:6px}.leg i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.best{display:flex;flex-direction:column;gap:6px;padding:22px 24px;text-decoration:none;color:inherit;margin-bottom:14px;transition:transform .3s}
+.best:hover{transform:translateY(-3px)}
+.bl{color:#b37400;font-size:13px;font-weight:650}.bt2{font-size:clamp(18px,2.2vw,24px);font-weight:650;letter-spacing:-.02em;line-height:1.3}.bv{color:#6e6e73;font-size:14px}
+.tbl{padding:22px;margin-bottom:14px}
+.tbl h3 small{margin-inline-start:auto}
 table{width:100%;border-collapse:collapse}
-th{text-align:right;color:#6e6e73;font-size:13px;font-weight:600;padding:8px 10px;border-bottom:1px solid rgba(0,0,0,.1)}
-td{padding:14px 10px;border-bottom:1px solid rgba(0,0,0,.06);vertical-align:middle}
-td.rank{color:#86868b;width:40px}
-td.views{width:120px;text-align:left;font-weight:700;direction:ltr}
-td.title a{color:#1d1d1f;text-decoration:none}
-td.title a:hover{color:#0066cc;text-decoration:underline}
-.bar{height:6px;background:#e8e8ed;border-radius:980px;margin-top:8px;overflow:hidden}
-.fill{height:100%;border-radius:980px}
-.chart{width:100%;height:auto;direction:ltr}
-.chart line{stroke:#e5e5ea!important}.chart text{fill:#86868b!important}
-.legend{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;direction:rtl}
-.leg{font-size:14px;color:#424245}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:6px}
-.nodata{color:#6e6e73;font-size:15px;padding:18px 4px}
-footer{color:#86868b;font-size:13px;margin-top:16px;text-align:center}
-@media(max-width:600px){.total,a.card,.best,section.chartbox,section.tbl{border-radius:24px}.kpis .k{font-size:24px}td{padding:12px 6px}}
-@media(max-width:600px){.totals{grid-template-columns:repeat(2,1fr);gap:10px}.total{padding:20px 18px}.total .k{font-size:32px}.cards{gap:10px}}
-
+td{padding:11px 8px;border-bottom:1px solid rgba(0,0,0,.06);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.rank{color:#86868b;width:34px;font-size:13px}
+td.views{width:90px;text-align:left;font-weight:700;direction:ltr}
+td.title a{color:#1d1d1f;text-decoration:none;font-size:15px;line-height:1.45}
+td.title a:hover{color:#0a58ca}
+.bar{height:5px;background:rgba(0,0,0,.07);border-radius:980px;margin-top:7px;overflow:hidden}
+.fill{height:100%;border-radius:980px;transform-origin:right;animation:grow 1.1s .1s both}
+@keyframes grow{from{transform:scaleX(0)}}
+.nodata{color:#6e6e73;font-size:15px;padding:18px 6px}
+footer{color:#86868b;font-size:13px;text-align:center}
+footer a{color:#0a58ca;text-decoration:none}
+.rise{animation:rise .6s var(--d,0ms) both cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@media(max-width:900px){
+ .app{grid-template-columns:1fr;gap:14px;padding:12px}
+ .side{position:sticky;top:8px;z-index:20;height:auto;flex-direction:row;align-items:center;padding:8px;border-radius:20px;gap:6px;overflow-x:auto;scrollbar-width:none}
+ .side::-webkit-scrollbar{display:none}
+ .brand,.sfoot{display:none}
+ nav{flex-direction:row;gap:4px}
+ nav a{white-space:nowrap;padding:9px 14px;font-size:14px}
+ nav a i{display:none}
+ .kpis{grid-template-columns:repeat(2,1fr);gap:10px}
+ .kpi{padding:18px 16px 14px}
+ main{gap:24px}
+ .cards{grid-template-columns:1fr}
+ .crow{grid-template-columns:repeat(2,1fr);gap:12px}
+ .glass{border-radius:22px}
+ .gl{width:38px}.gcells{gap:3px}.cell{border-radius:5px}
+ .qrow{flex-wrap:wrap;gap:8px 10px}.qt{flex-basis:100%;order:3;white-space:normal}
+ td.views{width:70px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ln{stroke-dashoffset:0}}
 
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1><span class="yt">▶</span> داشبورد القنوات</h1>
-    <div class="stamp">آخر تحديث: 05/12/2026 00:19 (بتوقيت الرياض) · الصفحة تنعش نفسها كل 5 دقائق</div>
-  </header>
-
-  <div class="totals">
-    <div class="total"><div class="k">45,072</div><div class="l">إجمالي المشاهدات</div></div>
-    <div class="total"><div class="k">15</div><div class="l">إجمالي المشتركين</div></div>
-    <div class="total"><div class="k">139</div><div class="l">فيديو منشور</div></div>
-    <div class="total"><div class="k">3</div><div class="l">قنوات</div></div>
-  </div>
-
-  <div class="best">
-    <div class="bl">🏆 أعلى فيديو مشاهدات</div>
-    <a href="https://youtube.com/shorts/E6UzPVkloxw" target="_blank">Sand Painting Reveal: Desert Hawk Hero 🦅 #satisfying #sandart #shorts</a>
-    <div class="bv">1,500 مشاهدة · Satisfying Art Studio</div>
-  </div>
-
-  <div class="cards">
-      <a class="card" href="https://www.youtube.com/@ImpossibleEngineeringEN" target="_blank" style="--acc:#ff5a4e">
-        <div class="cname">Impossible Engineering</div>
-        <div class="chandle">@ImpossibleEngineeringEN</div>
-        <div class="kpis">
-          <div><div class="k">3,045</div><div class="l">مشاهدة</div></div>
-          <div><div class="k">2</div><div class="l">مشترك</div></div>
-          <div><div class="k">35</div><div class="l">فيديو</div></div>
-        </div>
-      </a>
-      <a class="card" href="https://www.youtube.com/@ImpossibleEngineeringAR" target="_blank" style="--acc:#f5c542">
-        <div class="cname">هندسة المستحيل</div>
-        <div class="chandle">@ImpossibleEngineeringAR</div>
-        <div class="kpis">
-          <div><div class="k">98</div><div class="l">مشاهدة</div></div>
-          <div><div class="k">2</div><div class="l">مشترك</div></div>
-          <div><div class="k">36</div><div class="l">فيديو</div></div>
-        </div>
-      </a>
-      <a class="card" href="https://www.youtube.com/@SilentKindnessStories-c3t" target="_blank" style="--acc:#4ecb8d">
-        <div class="cname">Satisfying Art Studio</div>
-        <div class="chandle">@SilentKindnessStories-c3t</div>
-        <div class="kpis">
-          <div><div class="k">41,929</div><div class="l">مشاهدة</div></div>
-          <div><div class="k">11</div><div class="l">مشترك</div></div>
-          <div><div class="k">68</div><div class="l">فيديو</div></div>
-        </div>
-      </a>
-  </div>
-
-  <section class="chartbox">
-    <h2>📈 إجمالي المشاهدات عبر الوقت</h2>
-    <div class="legend"><span class="leg"><span class="dot" style="background:#ff5a4e"></span>Impossible Engineering</span><span class="leg"><span class="dot" style="background:#f5c542"></span>هندسة المستحيل</span><span class="leg"><span class="dot" style="background:#4ecb8d"></span>Satisfying Art Studio</span></div><svg viewBox="0 0 860 180" class="chart"><line x1="40" y1="119.0" x2="850" y2="119.0" stroke="#2a2e38" stroke-width="1"/><text x="34" y="123.0" fill="#7a8194" font-size="11" text-anchor="end">10,544</text><line x1="40" y1="84.0" x2="850" y2="84.0" stroke="#2a2e38" stroke-width="1"/><text x="34" y="88.0" fill="#7a8194" font-size="11" text-anchor="end">21,089</text><line x1="40" y1="49.0" x2="850" y2="49.0" stroke="#2a2e38" stroke-width="1"/><text x="34" y="53.0" fill="#7a8194" font-size="11" text-anchor="end">31,634</text><line x1="40" y1="14.0" x2="850" y2="14.0" stroke="#2a2e38" stroke-width="1"/><text x="34" y="18.0" fill="#7a8194" font-size="11" text-anchor="end">42,179</text><path d="M40.0,152.5 L44.9,152.5 L49.8,152.5 L54.7,152.4 L59.6,152.4 L64.5,152.4 L69.5,152.4 L74.4,152.4 L79.3,152.4 L84.2,152.3 L89.1,152.3 L94.0,152.3 L98.9,152.3 L103.8,152.3 L108.7,152.3 L113.6,152.3 L118.5,152.3 L123.5,152.3 L128.4,152.3 L133.3,152.3 L138.2,152.3 L143.1,152.3 L148.0,152.3 L152.9,152.3 L157.8,152.3 L162.7,152.3 L167.6,152.3 L172.5,152.3 L177.5,152.3 L182.4,152.2 L187.3,152.2 L192.2,152.2 L197.1,151.7 L202.0,151.7 L206.9,151.7 L211.8,151.7 L216.7,151.6 L221.6,151.5 L226.5,151.5 L231.5,151.4 L236.4,151.2 L241.3,151.2 L246.2,151.2 L251.1,151.2 L256.0,151.0 L260.9,151.0 L265.8,151.0 L270.7,151.0 L275.6,151.0 L280.5,151.0 L285.5,151.0 L290.4,151.0 L295.3,151.0 L300.2,151.0 L305.1,151.0 L310.0,151.0 L314.9,151.0 L319.8,151.0 L324.7,151.0 L329.6,151.0 L334.5,151.0 L339.5,151.0 L344.4,151.0 L349.3,151.0 L354.2,151.0 L359.1,151.0 L364.0,151.0 L368.9,151.0 L373.8,150.9 L378.7,150.9 L383.6,150.9 L388.5,150.9 L393.5,150.9 L398.4,150.9 L403.3,150.9 L408.2,150.9 L413.1,150.6 L418.0,149.1 L422.9,147.5 L427.8,146.8 L432.7,145.8 L437.6,145.8 L442.5,145.8 L447.5,145.8 L452.4,145.5 L457.3,145.5 L462.2,145.5 L467.1,145.5 L472.0,145.5 L476.9,145.5 L481.8,145.5 L486.7,145.4 L491.6,145.4 L496.5,145.1 L501.5,145.1 L506.4,144.9 L511.3,144.8 L516.2,144.8 L521.1,144.8 L526.0,144.8 L530.9,144.8 L535.8,144.8 L540.7,144.5 L545.6,144.4 L550.5,144.4 L555.5,144.4 L560.4,144.4 L565.3,144.4 L570.2,144.4 L575.1,144.4 L580.0,144.4 L584.9,144.4 L589.8,144.4 L594.7,144.4 L599.6,144.4 L604.5,144.4 L609.5,144.3 L614.4,144.3 L619.3,144.3 L624.2,144.3 L629.1,144.2 L634.0,144.2 L638.9,144.2 L643.8,144.2 L648.7,144.2 L653.6,144.2 L658.5,144.2 L663.5,144.2 L668.4,144.2 L673.3,144.2 L678.2,144.1 L683.1,144.1 L688.0,144.1 L692.9,144.1 L697.8,144.1 L702.7,144.1 L707.6,144.1 L712.5,144.1 L717.5,144.1 L722.4,144.1 L727.3,144.1 L732.2,144.0 L737.1,144.0 L742.0,144.0 L746.9,144.0 L751.8,143.9 L756.7,143.9 L761.6,143.9 L766.5,143.9 L771.5,143.9 L776.4,143.9 L781.3,143.9 L786.2,143.9 L791.1,143.9 L796.0,143.9 L800.9,143.9 L805.8,143.9 L810.7,143.9 L815.6,143.9 L820.5,143.9 L825.5,143.9 L830.4,143.9 L835.3,143.9 L840.2,143.9 L845.1,143.9 L850.0,143.9" fill="none" stroke="#ff5a4e" stroke-width="2.5"/><circle cx="850.0" cy="143.9" r="3.5" fill="#ff5a4e"/><path d="M40.0,153.9 L44.9,153.9 L49.8,153.9 L54.7,153.9 L59.6,153.9 L64.5,153.9 L69.5,153.9 L74.4,153.9 L79.3,153.9 L84.2,153.9 L89.1,153.9 L94.0,153.9 L98.9,153.9 L103.8,153.9 L108.7,153.9 L113.6,153.9 L118.5,153.9 L123.5,153.9 L128.4,153.9 L133.3,153.9 L138.2,153.9 L143.1,153.9 L148.0,153.9 L152.9,153.9 L157.8,153.9 L162.7,153.9 L167.6,153.9 L172.5,153.9 L177.5,153.9 L182.4,153.9 L187.3,153.8 L192.2,153.8 L197.1,153.8 L202.0,153.8 L206.9,153.8 L211.8,153.8 L216.7,153.8 L221.6,153.8 L226.5,153.8 L231.5,153.8 L236.4,153.8 L241.3,153.8 L246.2,153.8 L251.1,153.8 L256.0,153.8 L260.9,153.8 L265.8,153.8 L270.7,153.8 L275.6,153.8 L280.5,153.8 L285.5,153.8 L290.4,153.8 L295.3,153.8 L300.2,153.8 L305.1,153.8 L310.0,153.8 L314.9,153.8 L319.8,153.8 L324.7,153.8 L329.6,153.8 L334.5,153.8 L339.5,153.8 L344.4,153.8 L349.3,153.8 L354.2,153.8 L359.1,153.8 L364.0,153.8 L368.9,153.8 L373.8,153.8 L378.7,153.8 L383.6,153.8 L388.5,153.8 L393.5,153.8 L398.4,153.8 L403.3,153.8 L408.2,153.8 L413.1,153.8 L418.0,153.8 L422.9,153.8 L427.8,153.8 L432.7,153.8 L437.6,153.8 L442.5,153.8 L447.5,153.8 L452.4,153.8 L457.3,153.8 L462.2,153.8 L467.1,153.8 L472.0,153.8 L476.9,153.8 L481.8,153.8 L486.7,153.8 L491.6,153.8 L496.5,153.8 L501.5,153.8 L506.4,153.8 L511.3,153.7 L516.2,153.7 L521.1,153.7 L526.0,153.7 L530.9,153.7 L535.8,153.7 L540.7,153.7 L545.6,153.7 L550.5,153.7 L555.5,153.7 L560.4,153.7 L565.3,153.7 L570.2,153.7 L575.1,153.7 L580.0,153.7 L584.9,153.7 L589.8,153.7 L594.7,153.7 L599.6,153.7 L604.5,153.7 L609.5,153.7 L614.4,153.7 L619.3,153.7 L624.2,153.7 L629.1,153.7 L634.0,153.7 L638.9,153.7 L643.8,153.7 L648.7,153.7 L653.6,153.7 L658.5,153.7 L663.5,153.7 L668.4,153.7 L673.3,153.7 L678.2,153.7 L683.1,153.7 L688.0,153.7 L692.9,153.7 L697.8,153.7 L702.7,153.7 L707.6,153.7 L712.5,153.7 L717.5,153.7 L722.4,153.7 L727.3,153.7 L732.2,153.7 L737.1,153.7 L742.0,153.7 L746.9,153.7 L751.8,153.7 L756.7,153.7 L761.6,153.7 L766.5,153.7 L771.5,153.7 L776.4,153.7 L781.3,153.7 L786.2,153.7 L791.1,153.7 L796.0,153.7 L800.9,153.7 L805.8,153.7 L810.7,153.7 L815.6,153.7 L820.5,153.7 L825.5,153.7 L830.4,153.7 L835.3,153.7 L840.2,153.7 L845.1,153.7 L850.0,153.7" fill="none" stroke="#f5c542" stroke-width="2.5"/><circle cx="850.0" cy="153.7" r="3.5" fill="#f5c542"/><path d="M40.0,64.5 L44.9,64.5 L49.8,63.8 L54.7,63.8 L59.6,63.6 L64.5,62.3 L69.5,62.3 L74.4,62.2 L79.3,62.2 L84.2,62.0 L89.1,62.0 L94.0,62.0 L98.9,61.9 L103.8,61.5 L108.7,60.8 L113.6,60.1 L118.5,60.0 L123.5,59.7 L128.4,59.4 L133.3,58.2 L138.2,57.8 L143.1,57.5 L148.0,57.2 L152.9,57.0 L157.8,56.5 L162.7,56.0 L167.6,55.8 L172.5,55.8 L177.5,55.8 L182.4,55.0 L187.3,53.9 L192.2,53.9 L197.1,53.6 L202.0,53.5 L206.9,53.5 L211.8,53.5 L216.7,53.1 L221.6,52.6 L226.5,51.6 L231.5,51.1 L236.4,50.9 L241.3,50.9 L246.2,50.8 L251.1,50.4 L256.0,49.2 L260.9,48.3 L265.8,48.0 L270.7,47.8 L275.6,47.6 L280.5,47.6 L285.5,46.7 L290.4,46.5 L295.3,46.4 L300.2,45.4 L305.1,45.4 L310.0,45.2 L314.9,45.1 L319.8,44.9 L324.7,44.5 L329.6,44.5 L334.5,44.5 L339.5,44.0 L344.4,43.6 L349.3,42.9 L354.2,42.5 L359.1,42.5 L364.0,41.5 L368.9,41.4 L373.8,40.0 L378.7,40.0 L383.6,40.0 L388.5,39.9 L393.5,39.9 L398.4,39.9 L403.3,39.9 L408.2,39.9 L413.1,39.9 L418.0,39.1 L422.9,38.4 L427.8,38.2 L432.7,37.9 L437.6,37.7 L442.5,37.7 L447.5,37.7 L452.4,37.6 L457.3,36.4 L462.2,35.6 L467.1,35.0 L472.0,34.2 L476.9,34.2 L481.8,33.0 L486.7,32.9 L491.6,32.9 L496.5,32.8 L501.5,32.8 L506.4,32.7 L511.3,31.5 L516.2,29.4 L521.1,28.4 L526.0,26.9 L530.9,26.5 L535.8,26.5 L540.7,26.5 L545.6,26.5 L550.5,26.4 L555.5,26.4 L560.4,25.4 L565.3,24.8 L570.2,24.2 L575.1,23.9 L580.0,23.2 L584.9,23.2 L589.8,23.2 L594.7,23.2 L599.6,23.2 L604.5,22.2 L609.5,22.2 L614.4,22.3 L619.3,22.2 L624.2,22.1 L629.1,22.1 L634.0,21.2 L638.9,21.2 L643.8,21.2 L648.7,21.2 L653.6,21.2 L658.5,21.2 L663.5,21.0 L668.4,19.5 L673.3,19.1 L678.2,18.9 L683.1,18.9 L688.0,18.9 L692.9,16.8 L697.8,16.8 L702.7,16.1 L707.6,15.7 L712.5,15.6 L717.5,15.4 L722.4,15.5 L727.3,15.5 L732.2,15.4 L737.1,15.4 L742.0,14.1 L746.9,14.1 L751.8,14.1 L756.7,14.0 L761.6,14.0 L766.5,14.0 L771.5,14.0 L776.4,14.0 L781.3,14.0 L786.2,14.0 L791.1,14.0 L796.0,14.0 L800.9,14.0 L805.8,14.0 L810.7,14.0 L815.6,14.0 L820.5,14.0 L825.5,14.0 L830.4,14.0 L835.3,14.0 L840.2,14.0 L845.1,14.3 L850.0,14.8" fill="none" stroke="#4ecb8d" stroke-width="2.5"/><circle cx="850.0" cy="14.8" r="3.5" fill="#4ecb8d"/><text x="40.0" y="172" fill="#7a8194" font-size="10" text-anchor="middle">27/11 23:03</text><text x="128.4" y="172" fill="#7a8194" font-size="10" text-anchor="middle">28/11 15:21</text><text x="221.6" y="172" fill="#7a8194" font-size="10" text-anchor="middle">29/11 11:29</text><text x="310.0" y="172" fill="#7a8194" font-size="10" text-anchor="middle">30/11 05:35</text><text x="398.4" y="172" fill="#7a8194" font-size="10" text-anchor="middle">30/11 23:42</text><text x="491.6" y="172" fill="#7a8194" font-size="10" text-anchor="middle">01/12 19:50</text><text x="580.0" y="172" fill="#7a8194" font-size="10" text-anchor="middle">02/12 15:59</text><text x="668.4" y="172" fill="#7a8194" font-size="10" text-anchor="middle">03/12 13:07</text><text x="761.6" y="172" fill="#7a8194" font-size="10" text-anchor="middle">04/12 07:13</text><text x="850.0" y="172" fill="#7a8194" font-size="10" text-anchor="middle">05/12 00:19</text></svg>
-  </section>
-
-  <section class="chartbox">
-    <h2>👥 المشتركون عبر الوقت</h2>
-    <div class="legend"><span class="leg"><span class="dot" style="background:#ff5a4e"></span>Impossible Engineering</span><span class="leg"><span class="dot" style="background:#f5c542"></span>هندسة المستحيل</span><span class="leg"><span class="dot" style="background:#4ecb8d"></span>Satisfying Art Studio</span></div><svg viewBox="0 0 860 180" class="chart"><line x1="40" y1="119.0" x2="850" y2="119.0" stroke="#2a2e38" stroke-width="1"/><text x="34" y="123.0" fill="#7a8194" font-size="11" text-anchor="end">2</text><line x1="40" y1="84.0" x2="850" y2="84.0" stroke="#2a2e38" stroke-width="1"/><text x="34" y="88.0" fill="#7a8194" font-size="11" text-anchor="end">5</text><line x1="40" y1="49.0" x2="850" y2="49.0" stroke="#2a2e38" stroke-width="1"/><text x="34" y="53.0" fill="#7a8194" font-size="11" text-anchor="end">8</text><line x1="40" y1="14.0" x2="850" y2="14.0" stroke="#2a2e38" stroke-width="1"/><text x="34" y="18.0" fill="#7a8194" font-size="11" text-anchor="end">11</text><path d="M40.0,128.5 L44.9,128.5 L49.8,128.5 L54.7,128.5 L59.6,128.5 L64.5,128.5 L69.5,128.5 L74.4,128.5 L79.3,128.5 L84.2,128.5 L89.1,128.5 L94.0,128.5 L98.9,128.5 L103.8,128.5 L108.7,128.5 L113.6,128.5 L118.5,128.5 L123.5,128.5 L128.4,128.5 L133.3,128.5 L138.2,128.5 L143.1,128.5 L148.0,128.5 L152.9,128.5 L157.8,128.5 L162.7,128.5 L167.6,128.5 L172.5,128.5 L177.5,128.5 L182.4,128.5 L187.3,128.5 L192.2,128.5 L197.1,128.5 L202.0,128.5 L206.9,128.5 L211.8,128.5 L216.7,115.8 L221.6,115.8 L226.5,128.5 L231.5,128.5 L236.4,128.5 L241.3,128.5 L246.2,128.5 L251.1,128.5 L256.0,128.5 L260.9,128.5 L265.8,128.5 L270.7,128.5 L275.6,128.5 L280.5,128.5 L285.5,128.5 L290.4,128.5 L295.3,128.5 L300.2,128.5 L305.1,128.5 L310.0,128.5 L314.9,128.5 L319.8,128.5 L324.7,128.5 L329.6,128.5 L334.5,128.5 L339.5,128.5 L344.4,128.5 L349.3,128.5 L354.2,128.5 L359.1,128.5 L364.0,128.5 L368.9,128.5 L373.8,128.5 L378.7,128.5 L383.6,128.5 L388.5,128.5 L393.5,128.5 L398.4,128.5 L403.3,128.5 L408.2,128.5 L413.1,128.5 L418.0,115.8 L422.9,115.8 L427.8,115.8 L432.7,128.5 L437.6,128.5 L442.5,128.5 L447.5,128.5 L452.4,128.5 L457.3,128.5 L462.2,128.5 L467.1,128.5 L472.0,128.5 L476.9,128.5 L481.8,128.5 L486.7,128.5 L491.6,128.5 L496.5,128.5 L501.5,128.5 L506.4,128.5 L511.3,128.5 L516.2,128.5 L521.1,128.5 L526.0,128.5 L530.9,128.5 L535.8,128.5 L540.7,128.5 L545.6,128.5 L550.5,128.5 L555.5,128.5 L560.4,128.5 L565.3,128.5 L570.2,128.5 L575.1,128.5 L580.0,128.5 L584.9,128.5 L589.8,128.5 L594.7,128.5 L599.6,128.5 L604.5,128.5 L609.5,128.5 L614.4,128.5 L619.3,128.5 L624.2,128.5 L629.1,128.5 L634.0,128.5 L638.9,128.5 L643.8,128.5 L648.7,128.5 L653.6,128.5 L658.5,128.5 L663.5,128.5 L668.4,128.5 L673.3,128.5 L678.2,128.5 L683.1,128.5 L688.0,128.5 L692.9,128.5 L697.8,128.5 L702.7,128.5 L707.6,128.5 L712.5,128.5 L717.5,128.5 L722.4,128.5 L727.3,128.5 L732.2,128.5 L737.1,128.5 L742.0,128.5 L746.9,128.5 L751.8,128.5 L756.7,128.5 L761.6,128.5 L766.5,128.5 L771.5,128.5 L776.4,128.5 L781.3,128.5 L786.2,128.5 L791.1,128.5 L796.0,128.5 L800.9,128.5 L805.8,128.5 L810.7,128.5 L815.6,128.5 L820.5,128.5 L825.5,128.5 L830.4,128.5 L835.3,128.5 L840.2,128.5 L845.1,128.5 L850.0,128.5" fill="none" stroke="#ff5a4e" stroke-width="2.5"/><circle cx="850.0" cy="128.5" r="3.5" fill="#ff5a4e"/><path d="M40.0,128.5 L44.9,128.5 L49.8,128.5 L54.7,128.5 L59.6,128.5 L64.5,128.5 L69.5,128.5 L74.4,128.5 L79.3,128.5 L84.2,128.5 L89.1,128.5 L94.0,128.5 L98.9,128.5 L103.8,128.5 L108.7,128.5 L113.6,128.5 L118.5,128.5 L123.5,128.5 L128.4,128.5 L133.3,128.5 L138.2,128.5 L143.1,128.5 L148.0,128.5 L152.9,128.5 L157.8,128.5 L162.7,128.5 L167.6,128.5 L172.5,128.5 L177.5,128.5 L182.4,128.5 L187.3,128.5 L192.2,128.5 L197.1,128.5 L202.0,128.5 L206.9,128.5 L211.8,128.5 L216.7,128.5 L221.6,128.5 L226.5,128.5 L231.5,128.5 L236.4,128.5 L241.3,128.5 L246.2,128.5 L251.1,128.5 L256.0,128.5 L260.9,128.5 L265.8,128.5 L270.7,128.5 L275.6,128.5 L280.5,128.5 L285.5,128.5 L290.4,128.5 L295.3,128.5 L300.2,128.5 L305.1,128.5 L310.0,128.5 L314.9,128.5 L319.8,128.5 L324.7,128.5 L329.6,128.5 L334.5,128.5 L339.5,128.5 L344.4,128.5 L349.3,128.5 L354.2,128.5 L359.1,128.5 L364.0,128.5 L368.9,128.5 L373.8,128.5 L378.7,128.5 L383.6,128.5 L388.5,128.5 L393.5,128.5 L398.4,128.5 L403.3,128.5 L408.2,128.5 L413.1,128.5 L418.0,128.5 L422.9,128.5 L427.8,128.5 L432.7,128.5 L437.6,128.5 L442.5,128.5 L447.5,128.5 L452.4,128.5 L457.3,128.5 L462.2,128.5 L467.1,128.5 L472.0,128.5 L476.9,128.5 L481.8,128.5 L486.7,128.5 L491.6,128.5 L496.5,128.5 L501.5,128.5 L506.4,128.5 L511.3,128.5 L516.2,128.5 L521.1,128.5 L526.0,128.5 L530.9,128.5 L535.8,128.5 L540.7,128.5 L545.6,128.5 L550.5,128.5 L555.5,128.5 L560.4,128.5 L565.3,128.5 L570.2,128.5 L575.1,128.5 L580.0,128.5 L584.9,128.5 L589.8,128.5 L594.7,128.5 L599.6,128.5 L604.5,128.5 L609.5,128.5 L614.4,128.5 L619.3,128.5 L624.2,128.5 L629.1,128.5 L634.0,128.5 L638.9,128.5 L643.8,128.5 L648.7,128.5 L653.6,128.5 L658.5,128.5 L663.5,128.5 L668.4,128.5 L673.3,128.5 L678.2,128.5 L683.1,128.5 L688.0,128.5 L692.9,128.5 L697.8,128.5 L702.7,128.5 L707.6,128.5 L712.5,128.5 L717.5,128.5 L722.4,128.5 L727.3,128.5 L732.2,128.5 L737.1,128.5 L742.0,128.5 L746.9,128.5 L751.8,128.5 L756.7,128.5 L761.6,128.5 L766.5,128.5 L771.5,128.5 L776.4,128.5 L781.3,128.5 L786.2,128.5 L791.1,128.5 L796.0,128.5 L800.9,128.5 L805.8,128.5 L810.7,128.5 L815.6,128.5 L820.5,128.5 L825.5,128.5 L830.4,128.5 L835.3,128.5 L840.2,128.5 L845.1,128.5 L850.0,128.5" fill="none" stroke="#f5c542" stroke-width="2.5"/><circle cx="850.0" cy="128.5" r="3.5" fill="#f5c542"/><path d="M40.0,64.9 L44.9,64.9 L49.8,64.9 L54.7,64.9 L59.6,64.9 L64.5,64.9 L69.5,64.9 L74.4,64.9 L79.3,64.9 L84.2,64.9 L89.1,64.9 L94.0,64.9 L98.9,64.9 L103.8,64.9 L108.7,64.9 L113.6,64.9 L118.5,64.9 L123.5,64.9 L128.4,64.9 L133.3,52.2 L138.2,52.2 L143.1,52.2 L148.0,52.2 L152.9,52.2 L157.8,52.2 L162.7,52.2 L167.6,52.2 L172.5,52.2 L177.5,52.2 L182.4,52.2 L187.3,52.2 L192.2,52.2 L197.1,52.2 L202.0,52.2 L206.9,52.2 L211.8,52.2 L216.7,52.2 L221.6,52.2 L226.5,39.5 L231.5,39.5 L236.4,39.5 L241.3,39.5 L246.2,39.5 L251.1,39.5 L256.0,39.5 L260.9,39.5 L265.8,39.5 L270.7,39.5 L275.6,39.5 L280.5,39.5 L285.5,39.5 L290.4,39.5 L295.3,39.5 L300.2,26.7 L305.1,26.7 L310.0,26.7 L314.9,26.7 L319.8,26.7 L324.7,26.7 L329.6,26.7 L334.5,26.7 L339.5,26.7 L344.4,26.7 L349.3,26.7 L354.2,26.7 L359.1,26.7 L364.0,26.7 L368.9,26.7 L373.8,26.7 L378.7,26.7 L383.6,26.7 L388.5,26.7 L393.5,26.7 L398.4,26.7 L403.3,26.7 L408.2,26.7 L413.1,26.7 L418.0,26.7 L422.9,26.7 L427.8,26.7 L432.7,26.7 L437.6,26.7 L442.5,26.7 L447.5,26.7 L452.4,26.7 L457.3,26.7 L462.2,26.7 L467.1,26.7 L472.0,26.7 L476.9,26.7 L481.8,26.7 L486.7,26.7 L491.6,26.7 L496.5,26.7 L501.5,26.7 L506.4,26.7 L511.3,26.7 L516.2,26.7 L521.1,26.7 L526.0,26.7 L530.9,26.7 L535.8,26.7 L540.7,26.7 L545.6,26.7 L550.5,26.7 L555.5,26.7 L560.4,26.7 L565.3,26.7 L570.2,26.7 L575.1,26.7 L580.0,26.7 L584.9,26.7 L589.8,26.7 L594.7,26.7 L599.6,26.7 L604.5,26.7 L609.5,26.7 L614.4,26.7 L619.3,26.7 L624.2,26.7 L629.1,26.7 L634.0,26.7 L638.9,26.7 L643.8,26.7 L648.7,26.7 L653.6,26.7 L658.5,26.7 L663.5,26.7 L668.4,26.7 L673.3,26.7 L678.2,26.7 L683.1,26.7 L688.0,26.7 L692.9,14.0 L697.8,14.0 L702.7,14.0 L707.6,14.0 L712.5,14.0 L717.5,14.0 L722.4,14.0 L727.3,14.0 L732.2,14.0 L737.1,14.0 L742.0,14.0 L746.9,14.0 L751.8,14.0 L756.7,14.0 L761.6,14.0 L766.5,14.0 L771.5,14.0 L776.4,14.0 L781.3,14.0 L786.2,14.0 L791.1,14.0 L796.0,14.0 L800.9,14.0 L805.8,14.0 L810.7,14.0 L815.6,14.0 L820.5,14.0 L825.5,14.0 L830.4,14.0 L835.3,14.0 L840.2,14.0 L845.1,14.0 L850.0,14.0" fill="none" stroke="#4ecb8d" stroke-width="2.5"/><circle cx="850.0" cy="14.0" r="3.5" fill="#4ecb8d"/><text x="40.0" y="172" fill="#7a8194" font-size="10" text-anchor="middle">27/11 23:03</text><text x="128.4" y="172" fill="#7a8194" font-size="10" text-anchor="middle">28/11 15:21</text><text x="221.6" y="172" fill="#7a8194" font-size="10" text-anchor="middle">29/11 11:29</text><text x="310.0" y="172" fill="#7a8194" font-size="10" text-anchor="middle">30/11 05:35</text><text x="398.4" y="172" fill="#7a8194" font-size="10" text-anchor="middle">30/11 23:42</text><text x="491.6" y="172" fill="#7a8194" font-size="10" text-anchor="middle">01/12 19:50</text><text x="580.0" y="172" fill="#7a8194" font-size="10" text-anchor="middle">02/12 15:59</text><text x="668.4" y="172" fill="#7a8194" font-size="10" text-anchor="middle">03/12 13:07</text><text x="761.6" y="172" fill="#7a8194" font-size="10" text-anchor="middle">04/12 07:13</text><text x="850.0" y="172" fill="#7a8194" font-size="10" text-anchor="middle">05/12 00:19</text></svg>
-  </section>
-
-    <section class="tbl">
-      <h2><span class="chip" style="background:#ff5a4e"></span>Impossible Engineering <span class="muted">— 3,045 مشاهدة · 2 مشترك</span></h2>
-      <table><thead><tr><th>#</th><th>الفيديو</th><th>المشاهدات</th></tr></thead><tbody>
-        <tr>
-          <td class="rank">1</td>
-          <td class="title"><a href="https://youtube.com/shorts/nMCHB9vaKEY" target="_blank">Where did the dirt from the Channel Tunnel go? 🚇⛰️ #shorts 🥇</a><div class="bar"><div class="fill" style="width:100.0%;background:#ff5a4e"></div></div></td>
-          <td class="views">1,400</td>
-        </tr>
-        <tr>
-          <td class="rank">2</td>
-          <td class="title"><a href="https://youtube.com/shorts/07eUFqkMAcw" target="_blank">How long would it take to move Mount Everest? 🏔️</a><div class="bar"><div class="fill" style="width:46.8%;background:#ff5a4e"></div></div></td>
-          <td class="views">655</td>
-        </tr>
-        <tr>
-          <td class="rank">3</td>
-          <td class="title"><a href="https://youtube.com/shorts/-FkL6xCIXrM" target="_blank">How far does Big Ben's minute hand travel in a year? 🕰️ #shorts</a><div class="bar"><div class="fill" style="width:20.8%;background:#ff5a4e"></div></div></td>
-          <td class="views">291</td>
-        </tr>
-        <tr>
-          <td class="rank">4</td>
-          <td class="title"><a href="https://youtube.com/shorts/OhY0kimFUTQ" target="_blank">How many tiles cover the Sydney Opera House roof?</a><div class="bar"><div class="fill" style="width:12.9%;background:#ff5a4e"></div></div></td>
-          <td class="views">180</td>
-        </tr>
-        <tr>
-          <td class="rank">5</td>
-          <td class="title"><a href="https://youtube.com/shorts/52pcYTowNGY" target="_blank">How thin is the skin of the Statue of Liberty? 🗽 #shorts</a><div class="bar"><div class="fill" style="width:9.1%;background:#ff5a4e"></div></div></td>
-          <td class="views">127</td>
-        </tr>
-        <tr>
-          <td class="rank">6</td>
-          <td class="title"><a href="https://youtube.com/shorts/YcbLjr-HEv4" target="_blank">How much paint does the Eiffel Tower need? 🗼🎨 #shorts</a><div class="bar"><div class="fill" style="width:7.9%;background:#ff5a4e"></div></div></td>
-          <td class="views">110</td>
-        </tr>
-        <tr>
-          <td class="rank">7</td>
-          <td class="title"><a href="https://youtube.com/shorts/Ba0UYDkX798" target="_blank">How long has the Sagrada Familia been under construction? ⛪ #shorts</a><div class="bar"><div class="fill" style="width:6.1%;background:#ff5a4e"></div></div></td>
-          <td class="views">86</td>
-        </tr>
-        <tr>
-          <td class="rank">8</td>
-          <td class="title"><a href="https://youtube.com/shorts/lYcIwKDYLM0" target="_blank">How much of a mountain did 400 people blast away? ⛰️💥 #shorts</a><div class="bar"><div class="fill" style="width:2.9%;background:#ff5a4e"></div></div></td>
-          <td class="views">41</td>
-        </tr>
-        <tr>
-          <td class="rank">9</td>
-          <td class="title"><a href="https://youtube.com/shorts/y6wPHDMimvI" target="_blank">How do you drive an Airbus A380 through 21 villages? ✈️</a><div class="bar"><div class="fill" style="width:1.6%;background:#ff5a4e"></div></div></td>
-          <td class="views">22</td>
-        </tr>
-        <tr>
-          <td class="rank">10</td>
-          <td class="title"><a href="https://youtube.com/shorts/HMYmFhlyV7A" target="_blank">How many people could the Colosseum hold? 🏟️ #shorts</a><div class="bar"><div class="fill" style="width:0.9%;background:#ff5a4e"></div></div></td>
-          <td class="views">13</td>
-        </tr>
-        <tr>
-          <td class="rank">11</td>
-          <td class="title"><a href="https://youtube.com/shorts/rDwwEDVnUY8" target="_blank">How much wire is inside the Akashi Kaikyo Bridge? 🌉 #shorts</a><div class="bar"><div class="fill" style="width:0.9%;background:#ff5a4e"></div></div></td>
-          <td class="views">12</td>
-        </tr>
-        <tr>
-          <td class="rank">12</td>
-          <td class="title"><a href="https://youtube.com/shorts/TV6b2MvE3ks" target="_blank">How many glass panels cover each Petronas Tower? 🏙️ #shorts</a><div class="bar"><div class="fill" style="width:0.9%;background:#ff5a4e"></div></div></td>
-          <td class="views">12</td>
-        </tr>
-        <tr>
-          <td class="rank">13</td>
-          <td class="title"><a href="https://youtube.com/shorts/2dcZaD0DLX4" target="_blank">How do you save 6,000 wild animals from a rising lake? 🐘</a><div class="bar"><div class="fill" style="width:0.8%;background:#ff5a4e"></div></div></td>
-          <td class="views">11</td>
-        </tr>
-        <tr>
-          <td class="rank">14</td>
-          <td class="title"><a href="https://youtube.com/shorts/Ap9bM-vHHzE" target="_blank">How Many Days to Walk the Great Wall of China?</a><div class="bar"><div class="fill" style="width:0.7%;background:#ff5a4e"></div></div></td>
-          <td class="views">10</td>
-        </tr>
-        <tr>
-          <td class="rank">15</td>
-          <td class="title"><a href="https://youtube.com/shorts/hbbSxH8sceM" target="_blank">How much rock sits on top of the world's deepest railway tunnel? 🚆⛰️ #shorts</a><div class="bar"><div class="fill" style="width:0.6%;background:#ff5a4e"></div></div></td>
-          <td class="views">9</td>
-        </tr>
-        <tr>
-          <td class="rank">16</td>
-          <td class="title"><a href="https://youtube.com/shorts/Qkb7NFYp_io" target="_blank">How strong were the Brooklyn Bridge's foundations? 🌉 #shorts</a><div class="bar"><div class="fill" style="width:0.6%;background:#ff5a4e"></div></div></td>
-          <td class="views">8</td>
-        </tr>
-        <tr>
-          <td class="rank">17</td>
-          <td class="title"><a href="https://youtube.com/shorts/K7la8QDfrOg" target="_blank">How tall is the Millau Viaduct? 🌉 #shorts</a><div class="bar"><div class="fill" style="width:0.5%;background:#ff5a4e"></div></div></td>
-          <td class="views">7</td>
-        </tr>
-        <tr>
-          <td class="rank">18</td>
-          <td class="title"><a href="https://youtube.com/shorts/AqeKcQZt5Bg" target="_blank">How many rivets hold the Sydney Harbour Bridge together? 🌉 #shorts</a><div class="bar"><div class="fill" style="width:0.5%;background:#ff5a4e"></div></div></td>
-          <td class="views">7</td>
-        </tr>
-        <tr>
-          <td class="rank">19</td>
-          <td class="title"><a href="https://youtube.com/shorts/V5dvTN7dvkU" target="_blank">How Do You Move a 50-Ton Stone 900 km? (Great Pyramid)</a><div class="bar"><div class="fill" style="width:0.5%;background:#ff5a4e"></div></div></td>
-          <td class="views">7</td>
-        </tr>
-        <tr>
-          <td class="rank">20</td>
-          <td class="title"><a href="https://youtube.com/shorts/RrVUj5Om5N4" target="_blank">What if the Eiffel Tower was meant to be torn down? 🗼</a><div class="bar"><div class="fill" style="width:0.5%;background:#ff5a4e"></div></div></td>
-          <td class="views">7</td>
-        </tr>
-        <tr>
-          <td class="rank">21</td>
-          <td class="title"><a href="https://youtube.com/shorts/4daasOIHqmI" target="_blank">How many rivets hold the Golden Gate Bridge together? 🌉 #shorts</a><div class="bar"><div class="fill" style="width:0.4%;background:#ff5a4e"></div></div></td>
-          <td class="views">6</td>
-        </tr>
-        <tr>
-          <td class="rank">22</td>
-          <td class="title"><a href="https://youtube.com/shorts/rC8-dqWv2FM" target="_blank">Is the Hoover Dam almost one whole pyramid?</a><div class="bar"><div class="fill" style="width:0.3%;background:#ff5a4e"></div></div></td>
-          <td class="views">4</td>
-        </tr>
-        <tr>
-          <td class="rank">23</td>
-          <td class="title"><a href="https://youtube.com/shorts/scahIFxPTWI" target="_blank">What if a whole town had to move for the iron under it? 🏚️</a><div class="bar"><div class="fill" style="width:0.3%;background:#ff5a4e"></div></div></td>
-          <td class="views">4</td>
-        </tr>
-        <tr>
-          <td class="rank">24</td>
-          <td class="title"><a href="https://youtube.com/shorts/8sFvtzvwCm0" target="_blank">Is the Titanic taller than the Eiffel Tower?</a><div class="bar"><div class="fill" style="width:0.2%;background:#ff5a4e"></div></div></td>
-          <td class="views">3</td>
-        </tr>
-        <tr>
-          <td class="rank">25</td>
-          <td class="title"><a href="https://youtube.com/shorts/nEYEcf_oOpE" target="_blank">How do you move a 672-ton wooden church 5 km? #shorts</a><div class="bar"><div class="fill" style="width:0.2%;background:#ff5a4e"></div></div></td>
-          <td class="views">3</td>
-        </tr>
-        <tr>
-          <td class="rank">26</td>
-          <td class="title"><a href="https://youtube.com/shorts/gHuxlot-iPY" target="_blank">How long would Hoover Dam's concrete take to cool? 🏗️ #shorts</a><div class="bar"><div class="fill" style="width:0.1%;background:#ff5a4e"></div></div></td>
-          <td class="views">2</td>
-        </tr>
-        <tr>
-          <td class="rank">27</td>
-          <td class="title"><a href="https://youtube.com/shorts/-CZIKpzFptI" target="_blank">How old is the world's biggest unreinforced concrete dome? 🏛️ #shorts</a><div class="bar"><div class="fill" style="width:0.1%;background:#ff5a4e"></div></div></td>
-          <td class="views">2</td>
-        </tr>
-        <tr>
-          <td class="rank">28</td>
-          <td class="title"><a href="https://youtube.com/shorts/iXNB5WVESQo" target="_blank">How many pyramids of dirt did the Panama Canal move?</a><div class="bar"><div class="fill" style="width:0.1%;background:#ff5a4e"></div></div></td>
-          <td class="views">2</td>
-        </tr>
-        <tr>
-          <td class="rank">29</td>
-          <td class="title"><a href="https://youtube.com/shorts/Grl8jvURImU" target="_blank">Could one truck build the Burj Khalifa?</a><div class="bar"><div class="fill" style="width:0.1%;background:#ff5a4e"></div></div></td>
-          <td class="views">2</td>
-        </tr>
-        <tr>
-          <td class="rank">30</td>
-          <td class="title"><a href="https://youtube.com/shorts/VY0vs9eBWr8" target="_blank">How fast was the Empire State Building built? 🏙️ #shorts</a><div class="bar"><div class="fill" style="width:0.1%;background:#ff5a4e"></div></div></td>
-          <td class="views">1</td>
-        </tr>
-        <tr>
-          <td class="rank">31</td>
-          <td class="title"><a href="https://youtube.com/shorts/jowkKQ5wLD0" target="_blank">How heavy is the ball that protects Taipei 101 from the wind?</a><div class="bar"><div class="fill" style="width:0.1%;background:#ff5a4e"></div></div></td>
-          <td class="views">1</td>
-        </tr>
-        <tr>
-          <td class="rank">32</td>
-          <td class="title"><a href="https://youtube.com/shorts/z09WT1sKJ60" target="_blank">How high does the Panama Canal lift a ship? 🚢 #shorts</a><div class="bar"><div class="fill" style="width:0.0%;background:#ff5a4e"></div></div></td>
-          <td class="views">0</td>
-        </tr>
-        <tr>
-          <td class="rank">33</td>
-          <td class="title"><a href="https://youtube.com/shorts/irlAjCI4sk0" target="_blank">How many bricks did the Empire State Building need?</a><div class="bar"><div class="fill" style="width:0.0%;background:#ff5a4e"></div></div></td>
-          <td class="views">0</td>
-        </tr>
-        <tr>
-          <td class="rank">34</td>
-          <td class="title"><a href="https://youtube.com/shorts/6VQwF4Otn1c" target="_blank">Could one truck build the Three Gorges Dam?</a><div class="bar"><div class="fill" style="width:0.0%;background:#ff5a4e"></div></div></td>
-          <td class="views">0</td>
-        </tr>
-        <tr>
-          <td class="rank">35</td>
-          <td class="title"><a href="https://youtube.com/shorts/7WLAE7gdXhs" target="_blank">How much wire is hiding inside the Golden Gate Bridge?</a><div class="bar"><div class="fill" style="width:0.0%;background:#ff5a4e"></div></div></td>
-          <td class="views">0</td>
-        </tr>
-      </tbody></table>
-    </section>
-    <section class="tbl">
-      <h2><span class="chip" style="background:#f5c542"></span>هندسة المستحيل <span class="muted">— 98 مشاهدة · 2 مشترك</span></h2>
-      <table><thead><tr><th>#</th><th>الفيديو</th><th>المشاهدات</th></tr></thead><tbody>
-        <tr>
-          <td class="rank">1</td>
-          <td class="title"><a href="https://youtube.com/shorts/lRxcZfs7GjI" target="_blank">كم ساعة مثل ساعة برج مكة تغطي ملعب كرة قدم؟ 🥇</a><div class="bar"><div class="fill" style="width:100.0%;background:#f5c542"></div></div></td>
-          <td class="views">10</td>
-        </tr>
-        <tr>
-          <td class="rank">2</td>
-          <td class="title"><a href="https://youtube.com/shorts/1LNz28eSgxk" target="_blank">كيف تنقل جبل إيفرست من مكانه؟ 🏔️</a><div class="bar"><div class="fill" style="width:100.0%;background:#f5c542"></div></div></td>
-          <td class="views">10</td>
-        </tr>
-        <tr>
-          <td class="rank">3</td>
-          <td class="title"><a href="https://youtube.com/shorts/o-UDwQjTHgw" target="_blank">سلك كهرباء طاح على سيارتك، تنزل؟</a><div class="bar"><div class="fill" style="width:80.0%;background:#f5c542"></div></div></td>
-          <td class="views">8</td>
-        </tr>
-        <tr>
-          <td class="rank">4</td>
-          <td class="title"><a href="https://youtube.com/shorts/_Lf2rlgAwIA" target="_blank">وين راح تراب نفق المانش؟ 🚇⛰️ #shorts</a><div class="bar"><div class="fill" style="width:70.0%;background:#f5c542"></div></div></td>
-          <td class="views">7</td>
-        </tr>
-        <tr>
-          <td class="rank">5</td>
-          <td class="title"><a href="https://youtube.com/shorts/3c8yfxi2H-M" target="_blank">شاحنة وحدة تقدر تبني سد الخوانق الثلاثة؟</a><div class="bar"><div class="fill" style="width:60.0%;background:#f5c542"></div></div></td>
-          <td class="views">6</td>
-        </tr>
-        <tr>
-          <td class="rank">6</td>
-          <td class="title"><a href="https://youtube.com/shorts/8OnjMZQg9l0" target="_blank">كيف تنقل طيارة إيرباص A380 عبر الطرق العادية؟ ✈️</a><div class="bar"><div class="fill" style="width:60.0%;background:#f5c542"></div></div></td>
-          <td class="views">6</td>
-        </tr>
-        <tr>
-          <td class="rank">7</td>
-          <td class="title"><a href="https://youtube.com/shorts/zYU5259u6b8" target="_blank">كم هرم تراب حفرت قناة بنما؟</a><div class="bar"><div class="fill" style="width:50.0%;background:#f5c542"></div></div></td>
-          <td class="views">5</td>
-        </tr>
-        <tr>
-          <td class="rank">8</td>
-          <td class="title"><a href="https://youtube.com/shorts/LwwEEq6kyK4" target="_blank">كيف تنقل حجر 50 طن مسافة 900 كم؟ (الهرم الأكبر)</a><div class="bar"><div class="fill" style="width:50.0%;background:#f5c542"></div></div></td>
-          <td class="views">5</td>
-        </tr>
-        <tr>
-          <td class="rank">9</td>
-          <td class="title"><a href="https://youtube.com/shorts/SpyXw0DOQOQ" target="_blank">كم تزن الكرة اللي تحمي برج تايبيه من الرياح؟</a><div class="bar"><div class="fill" style="width:40.0%;background:#f5c542"></div></div></td>
-          <td class="views">4</td>
-        </tr>
-        <tr>
-          <td class="rank">10</td>
-          <td class="title"><a href="https://youtube.com/shorts/mZnory9U-4E" target="_blank">كم سلك مخبي داخل جسر البوابة الذهبية؟</a><div class="bar"><div class="fill" style="width:40.0%;background:#f5c542"></div></div></td>
-          <td class="views">4</td>
-        </tr>
-        <tr>
-          <td class="rank">11</td>
-          <td class="title"><a href="https://youtube.com/shorts/TIjMWsSNG48" target="_blank">كم ترتفع حرارة سيارتك في عشر دقايق تحت الشمس؟ 🚗🔥</a><div class="bar"><div class="fill" style="width:30.0%;background:#f5c542"></div></div></td>
-          <td class="views">3</td>
-        </tr>
-        <tr>
-          <td class="rank">12</td>
-          <td class="title"><a href="https://youtube.com/shorts/6Jyc6Xh_Khg" target="_blank">لو وقفنا تيتانيك على طرفها، تغلب برج إيفل؟</a><div class="bar"><div class="fill" style="width:30.0%;background:#f5c542"></div></div></td>
-          <td class="views">3</td>
-        </tr>
-        <tr>
-          <td class="rank">13</td>
-          <td class="title"><a href="https://youtube.com/shorts/jCIefEOgeCM" target="_blank">كيف نقلوا كنيسة وزنها 672 طن خمسة كيلومترات؟ ⛪</a><div class="bar"><div class="fill" style="width:30.0%;background:#f5c542"></div></div></td>
-          <td class="views">3</td>
-        </tr>
-        <tr>
-          <td class="rank">14</td>
-          <td class="title"><a href="https://youtube.com/shorts/BmGDIKmJnZU" target="_blank">كيف أنقذ الراديو برج إيفل من الإزالة؟ 🗼</a><div class="bar"><div class="fill" style="width:30.0%;background:#f5c542"></div></div></td>
-          <td class="views">3</td>
-        </tr>
-        <tr>
-          <td class="rank">15</td>
-          <td class="title"><a href="https://youtube.com/shorts/sRDPQTO2G3o" target="_blank">أسرع سيارة شرطة بالعالم: 407 كم/س 🚓 #shorts</a><div class="bar"><div class="fill" style="width:20.0%;background:#f5c542"></div></div></td>
-          <td class="views">2</td>
-        </tr>
-        <tr>
-          <td class="rank">16</td>
-          <td class="title"><a href="https://youtube.com/shorts/pEbW9aZrhwM" target="_blank">كم يمشي عقرب الدقايق في بيغ بن خلال سنة؟ 🕰️ #shorts</a><div class="bar"><div class="fill" style="width:20.0%;background:#f5c542"></div></div></td>
-          <td class="views">2</td>
-        </tr>
-        <tr>
-          <td class="rank">17</td>
-          <td class="title"><a href="https://youtube.com/shorts/sBAf0z6vwbY" target="_blank">كم طن من الجبل فجّروه قرابة ٤٠٠ شخص؟ ⛰️💥 #shorts</a><div class="bar"><div class="fill" style="width:20.0%;background:#f5c542"></div></div></td>
-          <td class="views">2</td>
-        </tr>
-        <tr>
-          <td class="rank">18</td>
-          <td class="title"><a href="https://youtube.com/shorts/8wb2TJgfET8" target="_blank">كم سماكة جلد تمثال الحرية؟ 🗽 #shorts</a><div class="bar"><div class="fill" style="width:20.0%;background:#f5c542"></div></div></td>
-          <td class="views">2</td>
-        </tr>
-        <tr>
-          <td class="rank">19</td>
-          <td class="title"><a href="https://youtube.com/shorts/eZYsfpW9lFY" target="_blank">كم بلاطة تغطي سقف دار أوبرا سيدني؟</a><div class="bar"><div class="fill" style="width:20.0%;background:#f5c542"></div></div></td>
-          <td class="views">2</td>
-        </tr>
-        <tr>
-          <td class="rank">20</td>
-          <td class="title"><a href="https://youtube.com/shorts/h6lxOtqYGVw" target="_blank">كيف نقلوا مدينة كاملة ميلين جنوب؟ 🏘️</a><div class="bar"><div class="fill" style="width:20.0%;background:#f5c542"></div></div></td>
-          <td class="views">2</td>
-        </tr>
-        <tr>
-          <td class="rank">21</td>
-          <td class="title"><a href="https://youtube.com/shorts/X9Bm1pY71Oo" target="_blank">كم طول الجسر اللي يوصل السعودية بالبحرين؟ 🌉 #shorts</a><div class="bar"><div class="fill" style="width:10.0%;background:#f5c542"></div></div></td>
-          <td class="views">1</td>
-        </tr>
-        <tr>
-          <td class="rank">22</td>
-          <td class="title"><a href="https://youtube.com/shorts/sp4WPahCPdc" target="_blank">كم تقطع بين مكة والمدينة بساعتين؟ 🚄 #shorts</a><div class="bar"><div class="fill" style="width:10.0%;background:#f5c542"></div></div></td>
-          <td class="views">1</td>
-        </tr>
-        <tr>
-          <td class="rank">23</td>
-          <td class="title"><a href="https://youtube.com/shorts/V4xqdm70PQo" target="_blank">كم طول أطول مترو بلا سواق في العالم؟ 🚇 #shorts</a><div class="bar"><div class="fill" style="width:10.0%;background:#f5c542"></div></div></td>
-          <td class="views">1</td>
-        </tr>
-        <tr>
-          <td class="rank">24</td>
-          <td class="title"><a href="https://youtube.com/shorts/2Mwtk2fK_zI" target="_blank">كم لهم يبنون كنيسة ساغرادا فاميليا؟ ⛪ #shorts</a><div class="bar"><div class="fill" style="width:10.0%;background:#f5c542"></div></div></td>
-          <td class="views">1</td>
-        </tr>
-        <tr>
-          <td class="rank">25</td>
-          <td class="title"><a href="https://youtube.com/shorts/8Ac-n8fSkts" target="_blank">كم دهان يحتاج برج ايفل؟ 🗼🎨 #shorts</a><div class="bar"><div class="fill" style="width:10.0%;background:#f5c542"></div></div></td>
-          <td class="views">1</td>
-        </tr>
-        <tr>
-          <td class="rank">26</td>
-          <td class="title"><a href="https://youtube.com/shorts/xqHiY2ZY-bU" target="_blank">كم مسمار برشام يمسك جسر ميناء سيدني؟ 🌉 #shorts</a><div class="bar"><div class="fill" style="width:10.0%;background:#f5c542"></div></div></td>
-          <td class="views">1</td>
-        </tr>
-        <tr>
-          <td class="rank">27</td>
-          <td class="title"><a href="https://youtube.com/shorts/33v1216NQJU" target="_blank">برج بيزا المايل: ٤ درجات، ١٤٥٠٠ طن، ٥٦ متر 🗼 #shorts</a><div class="bar"><div class="fill" style="width:10.0%;background:#f5c542"></div></div></td>
-          <td class="views">1</td>
-        </tr>
-        <tr>
-          <td class="rank">28</td>
-          <td class="title"><a href="https://youtube.com/shorts/Nz1XoWMd0Z4" target="_blank">شاحنة وحدة تقدر تبني برج خليفة؟</a><div class="bar"><div class="fill" style="width:10.0%;background:#f5c542"></div></div></td>
-          <td class="views">1</td>
-        </tr>
-        <tr>
-          <td class="rank">29</td>
-          <td class="title"><a href="https://youtube.com/shorts/o3O8w_CmLIg" target="_blank">كيف أنقذوا نحو 6000 حيوان من غرق وادي كاريبا؟ 🐘</a><div class="bar"><div class="fill" style="width:10.0%;background:#f5c542"></div></div></td>
-          <td class="views">1</td>
-        </tr>
-        <tr>
-          <td class="rank">30</td>
-          <td class="title"><a href="https://youtube.com/shorts/9rckes_qk-c" target="_blank">كم يوم انبنى مبنى إمباير ستيت؟ 🏙️ #shorts</a><div class="bar"><div class="fill" style="width:0.0%;background:#f5c542"></div></div></td>
-          <td class="views">0</td>
-        </tr>
-        <tr>
-          <td class="rank">31</td>
-          <td class="title"><a href="https://youtube.com/shorts/g2Cuw5lIlXQ" target="_blank">كم برشام يمسك أبراج جسر البوابة الذهبية؟ 🌉 #shorts</a><div class="bar"><div class="fill" style="width:0.0%;background:#f5c542"></div></div></td>
-          <td class="views">0</td>
-        </tr>
-        <tr>
-          <td class="rank">32</td>
-          <td class="title"><a href="https://youtube.com/shorts/UA1g6EjTnk8" target="_blank">كم سنة تحتاج خرسانة سد هوفر عشان تبرد؟ 🏗️ #shorts</a><div class="bar"><div class="fill" style="width:0.0%;background:#f5c542"></div></div></td>
-          <td class="views">0</td>
-        </tr>
-        <tr>
-          <td class="rank">33</td>
-          <td class="title"><a href="https://youtube.com/shorts/U0WIuvKuyIE" target="_blank">كم شخص يسع الكولوسيوم؟ 🏟️ #shorts</a><div class="bar"><div class="fill" style="width:0.0%;background:#f5c542"></div></div></td>
-          <td class="views">0</td>
-        </tr>
-        <tr>
-          <td class="rank">34</td>
-          <td class="title"><a href="https://youtube.com/shorts/F6IhPLkvtc4" target="_blank">ذا لاين بطول 170 كم: وش آخر أخبارها؟ 🏙️ #shorts</a><div class="bar"><div class="fill" style="width:0.0%;background:#f5c542"></div></div></td>
-          <td class="views">0</td>
-        </tr>
-        <tr>
-          <td class="rank">35</td>
-          <td class="title"><a href="https://youtube.com/shorts/W5OSy_FYQ24" target="_blank">كم طوبة احتاج مبنى إمباير ستيت؟</a><div class="bar"><div class="fill" style="width:0.0%;background:#f5c542"></div></div></td>
-          <td class="views">0</td>
-        </tr>
-        <tr>
-          <td class="rank">36</td>
-          <td class="title"><a href="https://youtube.com/shorts/s_FbP21ASPQ" target="_blank">سد هوفر هو تقريباً هرم كامل؟</a><div class="bar"><div class="fill" style="width:0.0%;background:#f5c542"></div></div></td>
-          <td class="views">0</td>
-        </tr>
-      </tbody></table>
-    </section>
-    <section class="tbl">
-      <h2><span class="chip" style="background:#4ecb8d"></span>Satisfying Art Studio <span class="muted">— 41,929 مشاهدة · 11 مشترك</span></h2>
-      <table><thead><tr><th>#</th><th>الفيديو</th><th>المشاهدات</th></tr></thead><tbody>
-        <tr>
-          <td class="rank">1</td>
-          <td class="title"><a href="https://youtube.com/shorts/E6UzPVkloxw" target="_blank">Sand Painting Reveal: Desert Hawk Hero 🦅 #satisfying #sandart #shorts 🥇</a><div class="bar"><div class="fill" style="width:100.0%;background:#4ecb8d"></div></div></td>
-          <td class="views">1,500</td>
-        </tr>
-        <tr>
-          <td class="rank">2</td>
-          <td class="title"><a href="https://youtube.com/shorts/rD9uuSWL-Jk" target="_blank">Wait for the Last Color to Land This Leap 🌸 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:93.3%;background:#4ecb8d"></div></div></td>
-          <td class="views">1,400</td>
-        </tr>
-        <tr>
-          <td class="rank">3</td>
-          <td class="title"><a href="https://youtube.com/shorts/1uv9L--WzLY" target="_blank">This Golden Hammer Hero Took 5 Colors 🔨 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:93.3%;background:#4ecb8d"></div></div></td>
-          <td class="views">1,400</td>
-        </tr>
-        <tr>
-          <td class="rank">4</td>
-          <td class="title"><a href="https://youtube.com/shorts/Zi_MlmbOOPk" target="_blank">This Fox Hero Strikes a Hip Pose in Pink Sand 🦊💪 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:86.7%;background:#4ecb8d"></div></div></td>
-          <td class="views">1,300</td>
-        </tr>
-        <tr>
-          <td class="rank">5</td>
-          <td class="title"><a href="https://youtube.com/shorts/vom1jt1Vkgo" target="_blank">This Forest Titan Took 4 Colors to Appear 🐗 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:86.7%;background:#4ecb8d"></div></div></td>
-          <td class="views">1,300</td>
-        </tr>
-        <tr>
-          <td class="rank">6</td>
-          <td class="title"><a href="https://youtube.com/shorts/AukzFoBmuYE" target="_blank">❄️ Frost Warden Sand Art Reveal 🧊 So Satisfying! #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:86.7%;background:#4ecb8d"></div></div></td>
-          <td class="views">1,300</td>
-        </tr>
-        <tr>
-          <td class="rank">7</td>
-          <td class="title"><a href="https://youtube.com/shorts/viyMSF15JbY" target="_blank">🛡️ Storm Aegis Sand Art Reveal ⚡ So Satisfying! #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:86.7%;background:#4ecb8d"></div></div></td>
-          <td class="views">1,300</td>
-        </tr>
-        <tr>
-          <td class="rank">8</td>
-          <td class="title"><a href="https://youtube.com/shorts/iKFGqhxaD3U" target="_blank">Count the Quills Before He Vanishes 🦔 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:80.0%;background:#4ecb8d"></div></div></td>
-          <td class="views">1,200</td>
-        </tr>
-        <tr>
-          <td class="rank">9</td>
-          <td class="title"><a href="https://youtube.com/shorts/W_gcVA83wQA" target="_blank">Green Sand Builds a Storm Armor Hero ⚡ #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:80.0%;background:#4ecb8d"></div></div></td>
-          <td class="views">1,200</td>
-        </tr>
-        <tr>
-          <td class="rank">10</td>
-          <td class="title"><a href="https://youtube.com/shorts/R82Touow68U" target="_blank">This Hero Carries a Golden Hammer Made of Sand 🔨 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:80.0%;background:#4ecb8d"></div></div></td>
-          <td class="views">1,200</td>
-        </tr>
-        <tr>
-          <td class="rank">11</td>
-          <td class="title"><a href="https://youtube.com/shorts/GHMyGUzdUDY" target="_blank">Can Sand Build a Robot Hero? ⚙️ #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:80.0%;background:#4ecb8d"></div></div></td>
-          <td class="views">1,200</td>
-        </tr>
-        <tr>
-          <td class="rank">12</td>
-          <td class="title"><a href="https://youtube.com/shorts/7PRLKEi06vM" target="_blank">🔥 Ember Wing Sand Art Reveal 🦅 So Satisfying! #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:80.0%;background:#4ecb8d"></div></div></td>
-          <td class="views">1,200</td>
-        </tr>
-        <tr>
-          <td class="rank">13</td>
-          <td class="title"><a href="https://youtube.com/shorts/RidkUlJ5KXs" target="_blank">Lightning Hero Sand Art ⚡ Watch Till the End #satisfying #shorts</a><div class="bar"><div class="fill" style="width:80.0%;background:#4ecb8d"></div></div></td>
-          <td class="views">1,200</td>
-        </tr>
-        <tr>
-          <td class="rank">14</td>
-          <td class="title"><a href="https://youtube.com/shorts/MWDj8qoEfW4" target="_blank">Lava Rock Golem in Sand 🔥 Oddly Satisfying Reveal #shorts</a><div class="bar"><div class="fill" style="width:80.0%;background:#4ecb8d"></div></div></td>
-          <td class="views">1,200</td>
-        </tr>
-        <tr>
-          <td class="rank">15</td>
-          <td class="title"><a href="https://youtube.com/shorts/8MkSiBi6ZYM" target="_blank">Guess the Hero Before the Mane Lands 🦁 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:73.3%;background:#4ecb8d"></div></div></td>
-          <td class="views">1,100</td>
-        </tr>
-        <tr>
-          <td class="rank">16</td>
-          <td class="title"><a href="https://youtube.com/shorts/OAxmfZyoPjc" target="_blank">Lime Sand Gets This Robot Hero Ready for Battle 🤖⚙️ #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:73.3%;background:#4ecb8d"></div></div></td>
-          <td class="views">1,100</td>
-        </tr>
-        <tr>
-          <td class="rank">17</td>
-          <td class="title"><a href="https://youtube.com/shorts/L3u-x12DsQk" target="_blank">Ice Armor Hero Raises His Fist From Blue Sand ❄️✊ #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:73.3%;background:#4ecb8d"></div></div></td>
-          <td class="views">1,100</td>
-        </tr>
-        <tr>
-          <td class="rank">18</td>
-          <td class="title"><a href="https://youtube.com/shorts/kEa6JxNXSOA" target="_blank">Pink Sand Turns Into a Fox Hero 🦊 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:73.3%;background:#4ecb8d"></div></div></td>
-          <td class="views">1,100</td>
-        </tr>
-        <tr>
-          <td class="rank">19</td>
-          <td class="title"><a href="https://youtube.com/shorts/C80AghcnyBA" target="_blank">The Wolf's Fangs Arrive Before His Silver Boots 🐺 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:66.7%;background:#4ecb8d"></div></div></td>
-          <td class="views">1,000</td>
-        </tr>
-        <tr>
-          <td class="rank">20</td>
-          <td class="title"><a href="https://youtube.com/shorts/0o9Tr6m5nX4" target="_blank">One Horn Gives This Hero Away 🦏 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:66.7%;background:#4ecb8d"></div></div></td>
-          <td class="views">1,000</td>
-        </tr>
-        <tr>
-          <td class="rank">21</td>
-          <td class="title"><a href="https://youtube.com/shorts/LJhUxzEi3P0" target="_blank">Nobody Expected a Gecko Under the Glue 🦎 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:66.7%;background:#4ecb8d"></div></div></td>
-          <td class="views">1,000</td>
-        </tr>
-        <tr>
-          <td class="rank">22</td>
-          <td class="title"><a href="https://youtube.com/shorts/UdniDwQ8V7A" target="_blank">Blue Sand Builds an Ice Armor Hero in a Victory Pose ❄️✊ #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:66.7%;background:#4ecb8d"></div></div></td>
-          <td class="views">1,000</td>
-        </tr>
-        <tr>
-          <td class="rank">23</td>
-          <td class="title"><a href="https://youtube.com/shorts/X8zmVhl3Rtc" target="_blank">Red and Orange Sand Light Up a Phoenix Hero 🔥 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:66.7%;background:#4ecb8d"></div></div></td>
-          <td class="views">1,000</td>
-        </tr>
-        <tr>
-          <td class="rank">24</td>
-          <td class="title"><a href="https://youtube.com/shorts/f8NlxilS8OI" target="_blank">Watch This Boar Titan Flex Out of Sand 🐗💪 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:66.7%;background:#4ecb8d"></div></div></td>
-          <td class="views">1,000</td>
-        </tr>
-        <tr>
-          <td class="rank">25</td>
-          <td class="title"><a href="https://youtube.com/shorts/mO-6rN8LqvY" target="_blank">Count the Teeth Before the Jaws Close 🐊 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:66.6%;background:#4ecb8d"></div></div></td>
-          <td class="views">999</td>
-        </tr>
-        <tr>
-          <td class="rank">26</td>
-          <td class="title"><a href="https://youtube.com/shorts/WV3V3ZahHqQ" target="_blank">A Green Shell Lands Behind Yellow Sand 🐢 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:65.4%;background:#4ecb8d"></div></div></td>
-          <td class="views">981</td>
-        </tr>
-        <tr>
-          <td class="rank">27</td>
-          <td class="title"><a href="https://youtube.com/shorts/arIpHAzL2p0" target="_blank">Whose Ears Are Hiding Above This Red Suit? 🐇 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:63.9%;background:#4ecb8d"></div></div></td>
-          <td class="views">959</td>
-        </tr>
-        <tr>
-          <td class="rank">28</td>
-          <td class="title"><a href="https://youtube.com/shorts/Wo8CFg_Rd3g" target="_blank">Silver Fur Appears on a Gorilla in a Lime Suit 🦍 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:61.4%;background:#4ecb8d"></div></div></td>
-          <td class="views">921</td>
-        </tr>
-        <tr>
-          <td class="rank">29</td>
-          <td class="title"><a href="https://youtube.com/shorts/uVHZTwKIDaw" target="_blank">Two Gold Horns Rise From Blue Sand 🐂 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:61.2%;background:#4ecb8d"></div></div></td>
-          <td class="views">918</td>
-        </tr>
-        <tr>
-          <td class="rank">30</td>
-          <td class="title"><a href="https://youtube.com/shorts/7DVFlFX20YM" target="_blank">Copper Scales Stack Up on a Pangolin 🍂 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:60.8%;background:#4ecb8d"></div></div></td>
-          <td class="views">912</td>
-        </tr>
-        <tr>
-          <td class="rank">31</td>
-          <td class="title"><a href="https://youtube.com/shorts/MOV--JCV7cM" target="_blank">Dozens of Feather Eyes Open in Sand 🦚 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:60.0%;background:#4ecb8d"></div></div></td>
-          <td class="views">900</td>
-        </tr>
-        <tr>
-          <td class="rank">32</td>
-          <td class="title"><a href="https://youtube.com/shorts/YNW6hKDNS2U" target="_blank">These Tentacles Appear in One Second 🐙 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:58.9%;background:#4ecb8d"></div></div></td>
-          <td class="views">884</td>
-        </tr>
-        <tr>
-          <td class="rank">33</td>
-          <td class="title"><a href="https://youtube.com/shorts/ldYcGmgucRM" target="_blank">Huge Antlers Are Hiding Under Orange Sand 🦌 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:56.9%;background:#4ecb8d"></div></div></td>
-          <td class="views">853</td>
-        </tr>
-        <tr>
-          <td class="rank">34</td>
-          <td class="title"><a href="https://youtube.com/shorts/eCNTuO-li0U" target="_blank">Watch This Orange Beak Take Shape 🦜 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:56.5%;background:#4ecb8d"></div></div></td>
-          <td class="views">847</td>
-        </tr>
-        <tr>
-          <td class="rank">35</td>
-          <td class="title"><a href="https://youtube.com/shorts/NVA6oXwVaLg" target="_blank">Orange Sand, Then Two Giant Pointed Ears 🦇 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:55.9%;background:#4ecb8d"></div></div></td>
-          <td class="views">838</td>
-        </tr>
-        <tr>
-          <td class="rank">36</td>
-          <td class="title"><a href="https://youtube.com/shorts/bNLVBT3KWBw" target="_blank">Can Sand Make an Archer? 🏹 Satisfying Reveal #sandart #satisfying #shorts</a><div class="bar"><div class="fill" style="width:49.9%;background:#4ecb8d"></div></div></td>
-          <td class="views">748</td>
-        </tr>
-        <tr>
-          <td class="rank">37</td>
-          <td class="title"><a href="https://youtube.com/shorts/3leKfSHIjvA" target="_blank">Which Insect Hides Two Blades Here? #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:32.3%;background:#4ecb8d"></div></div></td>
-          <td class="views">484</td>
-        </tr>
-        <tr>
-          <td class="rank">38</td>
-          <td class="title"><a href="https://youtube.com/shorts/gmdUC4ygjBI" target="_blank">Which Cat Has Stripes on Its Fists? 🐯 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:26.3%;background:#4ecb8d"></div></div></td>
-          <td class="views">394</td>
-        </tr>
-        <tr>
-          <td class="rank">39</td>
-          <td class="title"><a href="https://youtube.com/shorts/1GmvGYfQeO8" target="_blank">Two Tiny Tusks on a Pink Hippo 🦛 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:23.3%;background:#4ecb8d"></div></div></td>
-          <td class="views">350</td>
-        </tr>
-        <tr>
-          <td class="rank">40</td>
-          <td class="title"><a href="https://youtube.com/shorts/9xC_DDBVgmE" target="_blank">Blue Sand, Then a Long Ivory Tusk 🌊 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:23.1%;background:#4ecb8d"></div></div></td>
-          <td class="views">346</td>
-        </tr>
-        <tr>
-          <td class="rank">41</td>
-          <td class="title"><a href="https://youtube.com/shorts/QNG6rnJb714" target="_blank">Big Ears and a Trunk Made of Sand 🐘 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:19.9%;background:#4ecb8d"></div></div></td>
-          <td class="views">298</td>
-        </tr>
-        <tr>
-          <td class="rank">42</td>
-          <td class="title"><a href="https://youtube.com/shorts/KlNs3h8-6PI" target="_blank">A Grizzly Snout Appears After the Purple 🐻 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:18.2%;background:#4ecb8d"></div></div></td>
-          <td class="views">273</td>
-        </tr>
-        <tr>
-          <td class="rank">43</td>
-          <td class="title"><a href="https://youtube.com/shorts/aagPbS1HbXo" target="_blank">Gearhart Sand Art Reveal ⚙️ Watch the Gears Appear #satisfying #sandart</a><div class="bar"><div class="fill" style="width:8.1%;background:#4ecb8d"></div></div></td>
-          <td class="views">121</td>
-        </tr>
-        <tr>
-          <td class="rank">44</td>
-          <td class="title"><a href="https://youtube.com/shorts/dhiSL42BMbo" target="_blank">Turquoise Sand Draws an Ocean Archer 🏹 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:5.0%;background:#4ecb8d"></div></div></td>
-          <td class="views">75</td>
-        </tr>
-        <tr>
-          <td class="rank">45</td>
-          <td class="title"><a href="https://youtube.com/shorts/9FM6PUc02TM" target="_blank">Green Sand Folds This Storm Hero's Arms Across His Armor ⚡ #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:4.1%;background:#4ecb8d"></div></div></td>
-          <td class="views">61</td>
-        </tr>
-        <tr>
-          <td class="rank">46</td>
-          <td class="title"><a href="https://youtube.com/shorts/1bIGxhAUMOo" target="_blank">Can Sand Build a Golden Scarab?</a><div class="bar"><div class="fill" style="width:3.5%;background:#4ecb8d"></div></div></td>
-          <td class="views">53</td>
-        </tr>
-        <tr>
-          <td class="rank">47</td>
-          <td class="title"><a href="https://youtube.com/shorts/W0DBjBkyub4" target="_blank">Blink and You'll Miss the Hammerhead 🦈 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:3.1%;background:#4ecb8d"></div></div></td>
-          <td class="views">46</td>
-        </tr>
-        <tr>
-          <td class="rank">48</td>
-          <td class="title"><a href="https://youtube.com/shorts/G4vLZ3mXnew" target="_blank">Who Is Hiding Under This Red Sand? 🦂 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:2.6%;background:#4ecb8d"></div></div></td>
-          <td class="views">39</td>
-        </tr>
-        <tr>
-          <td class="rank">49</td>
-          <td class="title"><a href="https://youtube.com/shorts/ANwrPTqRNCk" target="_blank">How Many Pours Until the Horns? 🐏 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:2.3%;background:#4ecb8d"></div></div></td>
-          <td class="views">35</td>
-        </tr>
-        <tr>
-          <td class="rank">50</td>
-          <td class="title"><a href="https://youtube.com/shorts/AFHrAJrcVuc" target="_blank">Lightning Armor Hero Thrusts His Fist to the Sky in Sand ⚡ #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:2.3%;background:#4ecb8d"></div></div></td>
-          <td class="views">34</td>
-        </tr>
-        <tr>
-          <td class="rank">51</td>
-          <td class="title"><a href="https://youtube.com/shorts/-QByRy9fH-c" target="_blank">🌸 Iron Bloom Sand Art Reveal 🌿 So Satisfying! #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:2.1%;background:#4ecb8d"></div></div></td>
-          <td class="views">32</td>
-        </tr>
-        <tr>
-          <td class="rank">52</td>
-          <td class="title"><a href="https://youtube.com/shorts/odkrKqYA4sE" target="_blank">This Phoenix Hero Punches Forward in Teal Sand 🔥 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:1.9%;background:#4ecb8d"></div></div></td>
-          <td class="views">28</td>
-        </tr>
-        <tr>
-          <td class="rank">53</td>
-          <td class="title"><a href="https://youtube.com/shorts/teMmPUhdPcE" target="_blank">🗡️ Cobalt Lancer Sand Art 🔥 Watch the Glowing Blade Appear #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:1.7%;background:#4ecb8d"></div></div></td>
-          <td class="views">25</td>
-        </tr>
-        <tr>
-          <td class="rank">54</td>
-          <td class="title"><a href="https://youtube.com/shorts/X6Q8GL8T08c" target="_blank">Golden Sand Plants This Hero's Hammer in the Ground 🔨 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:1.5%;background:#4ecb8d"></div></div></td>
-          <td class="views">23</td>
-        </tr>
-        <tr>
-          <td class="rank">55</td>
-          <td class="title"><a href="https://youtube.com/shorts/BCf4etVWRZA" target="_blank">Black Spots Arrive Last on This Cheetah 🐆 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:1.4%;background:#4ecb8d"></div></div></td>
-          <td class="views">21</td>
-        </tr>
-        <tr>
-          <td class="rank">56</td>
-          <td class="title"><a href="https://youtube.com/shorts/GedDG0GVQJw" target="_blank">This Owl Hero Only Appears at Midnight 🦉 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:1.3%;background:#4ecb8d"></div></div></td>
-          <td class="views">19</td>
-        </tr>
-        <tr>
-          <td class="rank">57</td>
-          <td class="title"><a href="https://youtube.com/shorts/-Q0EqCENivc" target="_blank">Green Sand Builds a Lightning Hero ⚡ #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:1.3%;background:#4ecb8d"></div></div></td>
-          <td class="views">19</td>
-        </tr>
-        <tr>
-          <td class="rank">58</td>
-          <td class="title"><a href="https://youtube.com/shorts/55EldSmDjg8" target="_blank">Turquoise Sand Builds an Ocean Archer With a Fist on His Hip 🏹 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:1.1%;background:#4ecb8d"></div></div></td>
-          <td class="views">17</td>
-        </tr>
-        <tr>
-          <td class="rank">59</td>
-          <td class="title"><a href="https://youtube.com/shorts/UOiXjolZNbo" target="_blank">This Spiral Hero Starts as a Pencil Sketch #satisfying #art #shorts</a><div class="bar"><div class="fill" style="width:1.1%;background:#4ecb8d"></div></div></td>
-          <td class="views">17</td>
-        </tr>
-        <tr>
-          <td class="rank">60</td>
-          <td class="title"><a href="https://youtube.com/shorts/2V91GQMvXJM" target="_blank">Yellow Scales First, Then the Hood 🐍 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:0.9%;background:#4ecb8d"></div></div></td>
-          <td class="views">14</td>
-        </tr>
-        <tr>
-          <td class="rank">61</td>
-          <td class="title"><a href="https://youtube.com/shorts/u7LyXDByoOU" target="_blank">Pink Sand Lifts This Fox Hero's Fists to the Sky 🦊✊ #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:0.8%;background:#4ecb8d"></div></div></td>
-          <td class="views">12</td>
-        </tr>
-        <tr>
-          <td class="rank">62</td>
-          <td class="title"><a href="https://youtube.com/shorts/qNjUSe7S4Yc" target="_blank">Giant Green Claw on a Magenta Hero 🦞 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:0.5%;background:#4ecb8d"></div></div></td>
-          <td class="views">8</td>
-        </tr>
-        <tr>
-          <td class="rank">63</td>
-          <td class="title"><a href="https://youtube.com/shorts/8YbWhkUYd_U" target="_blank">This Robot Hero Raises a Fist and Plants One on His Hip 🤖⚙️ #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:0.5%;background:#4ecb8d"></div></div></td>
-          <td class="views">8</td>
-        </tr>
-        <tr>
-          <td class="rank">64</td>
-          <td class="title"><a href="https://youtube.com/shorts/iNWWWrtyUnE" target="_blank">Tall Ears Rise After the Bright Green Suit 🦘 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:0.3%;background:#4ecb8d"></div></div></td>
-          <td class="views">4</td>
-        </tr>
-        <tr>
-          <td class="rank">65</td>
-          <td class="title"><a href="https://youtube.com/shorts/GGXBqbMm5Rg" target="_blank">Two Ivory Tusks Drop In After the Orchid Sand 🦭 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:0.3%;background:#4ecb8d"></div></div></td>
-          <td class="views">4</td>
-        </tr>
-        <tr>
-          <td class="rank">66</td>
-          <td class="title"><a href="https://youtube.com/shorts/nbLscaB4VCs" target="_blank">Big Bulging Eyes Hide Under Blue Sand 🐸 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:0.3%;background:#4ecb8d"></div></div></td>
-          <td class="views">4</td>
-        </tr>
-        <tr>
-          <td class="rank">67</td>
-          <td class="title"><a href="https://youtube.com/shorts/JpG3WWzqfx0" target="_blank">Mint Sand, Then a Pink Spiral Tail 🦎 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:0.2%;background:#4ecb8d"></div></div></td>
-          <td class="views">3</td>
-        </tr>
-        <tr>
-          <td class="rank">68</td>
-          <td class="title"><a href="https://youtube.com/shorts/E1SFskFYQNc" target="_blank">Rust-Orange Sand Reveals a Boar Warrior Ready to Fight 🐗🔥 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:0.1%;background:#4ecb8d"></div></div></td>
-          <td class="views">2</td>
-        </tr>
-      </tbody></table>
+<div class="bg"><i></i><i></i><i></i></div>
+<div class="app">
+  <aside class="side glass">
+    <div class="brand"><div class="logo">▶</div><div><div class="bt">القنوات</div><div class="bs">مركز التحكم</div></div></div>
+    <nav>
+      <a href="#home" class="on"><i></i>الرئيسية</a>
+      <a href="#channels"><i></i>القنوات</a>
+      <a href="#today"><i></i>نُشر اليوم</a>
+      <a href="#growth"><i></i>النمو</a>
+      <a href="#videos"><i></i>المقاطع</a>
+    </nav>
+    <div class="sfoot"><span class="pulse"></span>آخر تحديث 01:59 · 05/12/2026</div>
+  </aside>
+  <main>
+    <section id="home" class="hero">
+      <h1>غرفة عمليات القنوات</h1>
+      <p class="sub">أرقام اليوم لكل القنوات في مكان واحد · بتوقيت الرياض</p>
+      <form class="ask glass" id="ask" autocomplete="off"><input id="q" placeholder="اسأل: مشاهدات اليوم، أعلى فيديو، مشتركين ديلي…" aria-label="اسأل عن أرقام القنوات"><button type="submit">اسأل</button></form>
+      <div class="qchips"><button data-q="ملخص اليوم">ملخص اليوم</button><button data-q="أعلى فيديو">أعلى فيديو</button><button data-q="المشتركين">المشتركين</button><button data-q="نُشر اليوم">نُشر اليوم</button></div>
+      <div class="answer glass" id="answer" hidden></div>
+      <div class="kpis">
+        <div class="kpi glass rise"><b data-n="23">23</b><span>إجمالي المشتركين</span><em class="">0 اليوم</em></div>
+        <div class="kpi glass rise" style="--d:60ms"><b class="down">−51</b><span>صافي مشاهدات اليوم</span><em>منذ منتصف الليل</em></div>
+        <div class="kpi glass rise" style="--d:120ms"><b data-n="0">0</b><span>مقاطع نُشرت اليوم</span><em>من 5 قنوات</em></div>
+        <div class="kpi glass rise" style="--d:180ms"><b data-n="46314">46,314</b><span>إجمالي المشاهدات</span><em>كل القنوات</em></div>
+      </div>
     </section>
 
-  <footer>تُحدَّث الأرقام تلقائياً كل ساعة من بيانات يوتيوب العامة.</footer>
+    <section id="channels">
+      <h2>القنوات</h2>
+      <div class="cards"><a class="card glass rise" style="--acc:#ff5a4e;--d:0ms" href="https://www.youtube.com/@ImpossibleEngineeringEN" target="_blank" rel="noopener">
+  <div class="ctop"><span class="tag" style="background:#ff5a4e">IE EN</span><div><div class="cname">Impossible Engineering</div><div class="chandle">@ImpossibleEngineeringEN</div></div></div>
+  <div class="cbig" data-n="3051">3,051</div><div class="clabel">إجمالي المشاهدات</div>
+  <div class="crow"><div><b class="up">+6</b><span>اليوم</span></div><div><b>2</b><span>مشترك</span></div><div><b>35</b><span>فيديو</span></div><div><b>0</b><span>نُشر اليوم</span></div></div>
+</a>
+<a class="card glass rise" style="--acc:#f5a623;--d:60ms" href="https://www.youtube.com/@ImpossibleEngineeringAR" target="_blank" rel="noopener">
+  <div class="ctop"><span class="tag" style="background:#f5a623">IE AR</span><div><div class="cname">هندسة المستحيل</div><div class="chandle">@ImpossibleEngineeringAR</div></div></div>
+  <div class="cbig" data-n="99">99</div><div class="clabel">إجمالي المشاهدات</div>
+  <div class="crow"><div><b class="up">+1</b><span>اليوم</span></div><div><b>2</b><span>مشترك</span></div><div><b>36</b><span>فيديو</span></div><div><b>0</b><span>نُشر اليوم</span></div></div>
+</a>
+<a class="card glass rise" style="--acc:#30c48d;--d:120ms" href="https://www.youtube.com/@SilentKindnessStories-c3t" target="_blank" rel="noopener">
+  <div class="ctop"><span class="tag" style="background:#30c48d">ART</span><div><div class="cname">Satisfying Art Studio</div><div class="chandle">@SilentKindnessStories-c3t</div></div></div>
+  <div class="cbig" data-n="41931">41,931</div><div class="clabel">إجمالي المشاهدات</div>
+  <div class="crow"><div><b class="down">−160</b><span>اليوم</span></div><div><b>11</b><span>مشترك</span></div><div><b>68</b><span>فيديو</span></div><div><b>0</b><span>نُشر اليوم</span></div></div>
+</a>
+<a class="card glass rise" style="--acc:#0a84ff;--d:180ms" href="https://www.youtube.com/@DailyAIBrief-h2f" target="_blank" rel="noopener">
+  <div class="ctop"><span class="tag" style="background:#0a84ff">DAB</span><div><div class="cname">Daily AI Brief</div><div class="chandle">@DailyAIBrief-h2f</div></div></div>
+  <div class="cbig" data-n="645">645</div><div class="clabel">إجمالي المشاهدات</div>
+  <div class="crow"><div><b class="up">+22</b><span>اليوم</span></div><div><b>7</b><span>مشترك</span></div><div><b>19</b><span>فيديو</span></div><div><b>0</b><span>نُشر اليوم</span></div></div>
+</a>
+<a class="card glass rise" style="--acc:#bf5af2;--d:240ms" href="https://www.youtube.com/@leh_keda1" target="_blank" rel="noopener">
+  <div class="ctop"><span class="tag" style="background:#bf5af2">LK</span><div><div class="cname">ليه كدا؟</div><div class="chandle">@leh_keda1</div></div></div>
+  <div class="cbig" data-n="588">588</div><div class="clabel">إجمالي المشاهدات</div>
+  <div class="crow"><div><b class="up">+80</b><span>اليوم</span></div><div><b>1</b><span>مشترك</span></div><div><b>7</b><span>فيديو</span></div><div><b>0</b><span>نُشر اليوم</span></div></div>
+</a>
 </div>
+      <div class="glass streak rise"><h3>انتظام النشر <small>آخر 14 يوماً (22/11 إلى 05/12) · عدد المقاطع كل يوم</small></h3><div class="grow"><span class="gl">IE EN</span><div class="gcells"><i class="cell na"></i><i class="cell na"></i><i class="cell na"></i><i class="cell na"></i><i class="cell na"></i><i class="cell na"></i><i class="cell" style="background:#ff5a4e;opacity:1.00" title="9"></i><i class="cell" style="background:#ff5a4e;opacity:0.88" title="3"></i><i class="cell" style="background:#ff5a4e;opacity:0.68" title="2"></i><i class="cell" style="background:#ff5a4e;opacity:0.88" title="3"></i><i class="cell" style="background:#ff5a4e;opacity:1.00" title="4"></i><i class="cell" style="background:#ff5a4e;opacity:1.00" title="4"></i><i class="cell" style="background:#ff5a4e;opacity:1.00" title="4"></i><i class="cell" style="background:rgba(0,0,0,.06);opacity:1.00" title="0"></i></div></div><div class="grow"><span class="gl">IE AR</span><div class="gcells"><i class="cell na"></i><i class="cell na"></i><i class="cell na"></i><i class="cell na"></i><i class="cell na"></i><i class="cell na"></i><i class="cell" style="background:#f5a623;opacity:1.00" title="10"></i><i class="cell" style="background:#f5a623;opacity:1.00" title="4"></i><i class="cell" style="background:#f5a623;opacity:0.68" title="2"></i><i class="cell" style="background:#f5a623;opacity:1.00" title="4"></i><i class="cell" style="background:#f5a623;opacity:0.48" title="1"></i><i class="cell" style="background:#f5a623;opacity:1.00" title="5"></i><i class="cell" style="background:#f5a623;opacity:1.00" title="4"></i><i class="cell" style="background:rgba(0,0,0,.06);opacity:1.00" title="0"></i></div></div><div class="grow"><span class="gl">ART</span><div class="gcells"><i class="cell na"></i><i class="cell na"></i><i class="cell na"></i><i class="cell na"></i><i class="cell na"></i><i class="cell na"></i><i class="cell" style="background:#30c48d;opacity:0.88" title="3"></i><i class="cell" style="background:#30c48d;opacity:0.88" title="3"></i><i class="cell" style="background:#30c48d;opacity:0.88" title="3"></i><i class="cell" style="background:#30c48d;opacity:1.00" title="4"></i><i class="cell" style="background:#30c48d;opacity:1.00" title="4"></i><i class="cell" style="background:#30c48d;opacity:1.00" title="4"></i><i class="cell" style="background:#30c48d;opacity:0.88" title="3"></i><i class="cell" style="background:rgba(0,0,0,.06);opacity:1.00" title="0"></i></div></div><div class="grow"><span class="gl">DAB</span><div class="gcells"><i class="cell na"></i><i class="cell na"></i><i class="cell na"></i><i class="cell na"></i><i class="cell na"></i><i class="cell na"></i><i class="cell na"></i><i class="cell na"></i><i class="cell na"></i><i class="cell na"></i><i class="cell na"></i><i class="cell na"></i><i class="cell" style="background:#0a84ff;opacity:1.00" title="4"></i><i class="cell" style="background:rgba(0,0,0,.06);opacity:1.00" title="0"></i></div></div><div class="grow"><span class="gl">LK</span><div class="gcells"><i class="cell na"></i><i class="cell na"></i><i class="cell na"></i><i class="cell na"></i><i class="cell na"></i><i class="cell na"></i><i class="cell na"></i><i class="cell na"></i><i class="cell na"></i><i class="cell na"></i><i class="cell na"></i><i class="cell na"></i><i class="cell" style="background:#bf5af2;opacity:1.00" title="4"></i><i class="cell" style="background:rgba(0,0,0,.06);opacity:1.00" title="0"></i></div></div></div>
+    </section>
+
+    <section id="today">
+      <h2>نُشر اليوم</h2>
+      <div class="glass queue rise"><div class="nodata">لا مقاطع منشورة اليوم حتى الآن.</div></div>
+    </section>
+
+    <section id="growth">
+      <h2>النمو</h2>
+      <div class="glass chartbox rise"><h3>المشاهدات عبر الوقت</h3><div class="legend"><span class="leg"><i style="background:#ff5a4e"></i>Impossible Engineering</span><span class="leg"><i style="background:#f5a623"></i>هندسة المستحيل</span><span class="leg"><i style="background:#30c48d"></i>Satisfying Art Studio</span><span class="leg"><i style="background:#0a84ff"></i>Daily AI Brief</span><span class="leg"><i style="background:#bf5af2"></i>ليه كدا؟</span></div><svg viewBox="0 0 860 184" class="chart"><line x1="44" y1="121.5" x2="844" y2="121.5"/><text x="38" y="125.5" text-anchor="end">10,544</text><line x1="44" y1="87.0" x2="844" y2="87.0"/><text x="38" y="91.0" text-anchor="end">21,089</text><line x1="44" y1="52.5" x2="844" y2="52.5"/><text x="38" y="56.5" text-anchor="end">31,634</text><line x1="44" y1="18.0" x2="844" y2="18.0"/><text x="38" y="22.0" text-anchor="end">42,179</text><path class="ln" d="M44.0,154.5 L44.9,154.5 L49.7,154.5 L54.4,154.5 L59.1,154.4 L63.8,154.4 L68.5,154.4 L73.2,154.4 L77.9,154.4 L82.6,154.4 L87.3,154.4 L92.0,154.4 L96.7,154.4 L101.4,154.4 L106.2,154.4 L111.3,154.4 L111.4,154.4 L115.6,154.4 L120.3,154.4 L125.0,154.4 L129.7,154.3 L134.4,154.3 L139.1,154.3 L143.8,154.3 L148.6,154.3 L153.3,154.3 L158.0,154.3 L162.7,154.3 L167.4,154.3 L172.1,154.3 L181.5,154.3 L186.2,154.3 L190.9,153.7 L195.6,153.7 L200.3,153.7 L205.1,153.7 L209.8,153.7 L214.5,153.5 L219.2,153.5 L223.9,153.4 L228.6,153.2 L233.3,153.2 L238.0,153.2 L242.7,153.2 L247.4,153.1 L252.2,153.1 L256.9,153.1 L261.6,153.1 L266.3,153.1 L271.0,153.1 L275.7,153.1 L280.4,153.1 L285.7,153.1 L289.8,153.1 L294.5,153.1 L299.2,153.1 L308.6,153.1 L313.3,153.1 L322.8,153.1 L324.5,153.1 L324.8,153.1 L327.5,153.1 L332.2,153.0 L336.9,153.0 L341.6,153.0 L346.3,153.0 L351.1,153.0 L355.8,153.0 L360.5,153.0 L365.2,153.0 L369.9,153.0 L374.6,153.0 L379.3,152.9 L384.0,152.9 L388.7,152.9 L393.4,152.9 L398.2,152.7 L402.9,151.2 L407.6,149.6 L412.3,148.9 L417.0,147.9 L421.7,147.9 L426.4,147.9 L431.1,147.9 L435.8,147.6 L440.5,147.6 L445.3,147.6 L449.9,147.6 L454.7,147.6 L459.4,147.6 L468.8,147.6 L473.5,147.6 L478.3,147.6 L482.9,147.3 L487.7,147.3 L492.4,147.0 L497.2,147.0 L501.9,147.0 L506.6,146.9 L511.3,146.9 L520.7,146.9 L525.4,146.9 L530.1,146.6 L534.8,146.6 L544.3,146.6 L549.0,146.6 L553.8,146.6 L559.8,146.6 L564.7,146.6 L567.8,146.6 L572.5,146.6 L577.2,146.5 L586.6,146.5 L591.4,146.5 L596.1,146.5 L605.5,146.5 L610.2,146.5 L614.9,146.5 L619.6,146.5 L624.3,146.4 L629.1,146.4 L633.7,146.4 L638.5,146.4 L643.2,146.4 L647.9,146.3 L652.6,146.3 L657.4,146.3 L662.1,146.3 L671.4,146.3 L676.1,146.3 L685.5,146.3 L690.2,146.3 L694.9,146.2 L698.3,146.2 L699.7,146.2 L704.4,146.2 L706.8,146.2 L709.1,146.2 L713.8,146.2 L718.5,146.2 L723.2,146.2 L727.9,146.2 L732.7,146.2 L737.3,146.2 L742.0,146.1 L746.7,146.1 L751.4,146.1 L756.2,146.1 L760.9,146.1 L765.7,146.1 L768.4,146.1 L770.3,146.1 L775.0,146.1 L779.8,146.1 L784.4,146.1 L787.3,146.1 L793.8,146.0 L798.5,146.0 L803.2,146.0 L807.9,146.0 L812.6,146.0 L817.4,146.0 L822.2,146.0 L826.8,146.0 L831.5,146.0 L836.2,146.0 L844.0,146.0" fill="none" stroke="#ff5a4e" stroke-width="2.4" stroke-linejoin="round"/><circle cx="844.0" cy="146.0" r="4" fill="#ff5a4e"/><path class="ln" d="M44.0,155.9 L44.9,155.9 L49.7,155.9 L54.4,155.9 L59.1,155.9 L63.8,155.9 L68.5,155.9 L73.2,155.9 L77.9,155.9 L82.6,155.9 L87.3,155.9 L92.0,155.9 L96.7,155.9 L101.4,155.9 L106.2,155.9 L111.3,155.9 L111.4,155.9 L115.6,155.9 L120.3,155.9 L125.0,155.9 L129.7,155.9 L134.4,155.9 L139.1,155.9 L143.8,155.9 L148.6,155.9 L153.3,155.9 L158.0,155.9 L162.7,155.9 L167.4,155.9 L172.1,155.9 L181.5,155.8 L186.2,155.8 L190.9,155.8 L195.6,155.8 L200.3,155.8 L205.1,155.8 L209.8,155.8 L214.5,155.8 L219.2,155.8 L223.9,155.8 L228.6,155.8 L233.3,155.8 L238.0,155.8 L242.7,155.8 L247.4,155.8 L252.2,155.8 L256.9,155.8 L261.6,155.8 L266.3,155.8 L271.0,155.8 L275.7,155.8 L280.4,155.8 L285.7,155.8 L289.8,155.8 L294.5,155.8 L299.2,155.8 L308.6,155.8 L313.3,155.8 L322.8,155.8 L324.5,155.8 L324.8,155.8 L327.5,155.8 L332.2,155.8 L336.9,155.8 L341.6,155.8 L346.3,155.8 L351.1,155.8 L355.8,155.8 L360.5,155.8 L365.2,155.8 L369.9,155.8 L374.6,155.8 L379.3,155.8 L384.0,155.8 L388.7,155.8 L393.4,155.8 L398.2,155.8 L402.9,155.8 L407.6,155.8 L412.3,155.8 L417.0,155.8 L421.7,155.8 L426.4,155.8 L431.1,155.8 L435.8,155.8 L440.5,155.8 L445.3,155.8 L449.9,155.8 L454.7,155.8 L459.4,155.8 L468.8,155.8 L473.5,155.8 L478.3,155.8 L482.9,155.8 L487.7,155.8 L492.4,155.8 L497.2,155.7 L501.9,155.7 L506.6,155.7 L511.3,155.7 L520.7,155.7 L525.4,155.7 L530.1,155.7 L534.8,155.7 L544.3,155.7 L549.0,155.7 L553.8,155.7 L559.8,155.7 L564.7,155.7 L567.8,155.7 L572.5,155.7 L577.2,155.7 L586.6,155.7 L591.4,155.7 L596.1,155.7 L605.5,155.7 L610.2,155.7 L614.9,155.7 L619.6,155.7 L624.3,155.7 L629.1,155.7 L633.7,155.7 L638.5,155.7 L643.2,155.7 L647.9,155.7 L652.6,155.7 L657.4,155.7 L662.1,155.7 L671.4,155.7 L676.1,155.7 L685.5,155.7 L690.2,155.7 L694.9,155.7 L698.3,155.7 L699.7,155.7 L704.4,155.7 L706.8,155.7 L709.1,155.7 L713.8,155.7 L718.5,155.7 L723.2,155.7 L727.9,155.7 L732.7,155.7 L737.3,155.7 L742.0,155.7 L746.7,155.7 L751.4,155.7 L756.2,155.7 L760.9,155.7 L765.7,155.7 L768.4,155.7 L770.3,155.7 L775.0,155.7 L779.8,155.7 L784.4,155.7 L787.3,155.7 L793.8,155.7 L798.5,155.7 L803.2,155.7 L807.9,155.7 L812.6,155.7 L817.4,155.7 L822.2,155.7 L826.8,155.7 L831.5,155.7 L836.2,155.7 L844.0,155.7" fill="none" stroke="#f5a623" stroke-width="2.4" stroke-linejoin="round"/><circle cx="844.0" cy="155.7" r="4" fill="#f5a623"/><path class="ln" d="M44.0,67.8 L44.9,67.8 L49.7,67.1 L54.4,67.1 L59.1,66.9 L63.8,65.7 L68.5,65.6 L73.2,65.6 L77.9,65.5 L82.6,65.3 L87.3,65.3 L92.0,65.3 L96.7,65.2 L101.4,64.8 L106.2,64.1 L111.3,63.4 L111.4,63.3 L115.6,63.0 L120.3,62.8 L125.0,61.5 L129.7,61.2 L134.4,60.9 L139.1,60.6 L143.8,60.4 L148.6,59.9 L153.3,59.4 L158.0,59.2 L162.7,59.2 L167.4,59.2 L172.1,58.4 L181.5,57.3 L186.2,57.3 L190.9,57.0 L195.6,56.9 L200.3,56.9 L205.1,56.9 L209.8,56.5 L214.5,56.0 L219.2,55.1 L223.9,54.5 L228.6,54.4 L233.3,54.4 L238.0,54.2 L242.7,53.9 L247.4,52.7 L252.2,51.8 L256.9,51.5 L261.6,51.4 L266.3,51.1 L271.0,51.1 L275.7,50.2 L280.4,50.0 L285.7,50.0 L289.8,49.0 L294.5,48.9 L299.2,48.7 L308.6,48.6 L313.3,48.4 L322.8,48.1 L324.5,48.1 L324.8,48.1 L327.5,47.6 L332.2,47.2 L336.9,46.5 L341.6,46.1 L346.3,46.1 L351.1,45.1 L355.8,45.0 L360.5,43.7 L365.2,43.6 L369.9,43.6 L374.6,43.6 L379.3,43.5 L384.0,43.5 L388.7,43.6 L393.4,43.5 L398.2,43.5 L402.9,42.7 L407.6,42.1 L412.3,41.9 L417.0,41.5 L421.7,41.4 L426.4,41.4 L431.1,41.4 L435.8,41.2 L440.5,40.1 L445.3,39.3 L449.9,38.7 L454.7,37.9 L459.4,37.9 L468.8,36.8 L473.5,36.6 L478.3,36.6 L482.9,36.6 L487.7,36.5 L492.4,36.5 L497.2,35.3 L501.9,33.1 L506.6,32.2 L511.3,30.7 L520.7,30.3 L525.4,30.3 L530.1,30.3 L534.8,30.3 L544.3,30.2 L549.0,30.2 L553.8,29.3 L559.8,28.7 L564.7,28.0 L567.8,27.7 L572.5,27.1 L577.2,27.1 L586.6,27.0 L591.4,27.0 L596.1,27.0 L605.5,26.1 L610.2,26.1 L614.9,26.2 L619.6,26.0 L624.3,26.0 L629.1,26.0 L633.7,25.1 L638.5,25.1 L643.2,25.1 L647.9,25.1 L652.6,25.1 L657.4,25.1 L662.1,24.9 L671.4,23.4 L676.1,23.0 L685.5,22.8 L690.2,22.8 L694.9,22.8 L698.3,20.8 L699.7,20.7 L704.4,20.1 L706.8,19.7 L709.1,19.5 L713.8,19.4 L718.5,19.4 L723.2,19.4 L727.9,19.4 L732.7,19.4 L737.3,18.1 L742.0,18.1 L746.7,18.1 L751.4,18.0 L756.2,18.0 L760.9,18.0 L765.7,18.0 L768.4,18.0 L770.3,18.0 L775.0,18.0 L779.8,18.0 L784.4,18.0 L787.3,18.0 L793.8,18.0 L798.5,18.0 L803.2,18.0 L807.9,18.0 L812.6,18.0 L817.4,18.0 L822.2,18.0 L826.8,18.0 L831.5,18.3 L836.2,18.8 L844.0,18.8" fill="none" stroke="#30c48d" stroke-width="2.4" stroke-linejoin="round"/><circle cx="844.0" cy="18.8" r="4" fill="#30c48d"/><path class="ln" d="M718.5,154.4 L787.3,154.1 L793.8,154.1 L798.5,154.1 L803.2,154.1 L807.9,154.0 L812.6,154.0 L817.4,154.0 L822.2,154.0 L826.8,154.0 L831.5,154.0 L836.2,153.9 L844.0,153.9" fill="none" stroke="#0a84ff" stroke-width="2.4" stroke-linejoin="round"/><circle cx="844.0" cy="153.9" r="4" fill="#0a84ff"/><path class="ln" d="M718.5,155.7 L787.3,155.5 L793.8,155.3 L798.5,154.8 L803.2,154.6 L807.9,154.6 L812.6,154.6 L817.4,154.3 L822.2,154.3 L826.8,154.3 L831.5,154.3 L836.2,154.3 L844.0,154.1" fill="none" stroke="#bf5af2" stroke-width="2.4" stroke-linejoin="round"/><circle cx="844.0" cy="154.1" r="4" fill="#bf5af2"/><text x="44.0" y="176" text-anchor="middle">27/11</text><text x="204.0" y="176" text-anchor="middle">29/11</text><text x="364.0" y="176" text-anchor="middle">30/11</text><text x="524.0" y="176" text-anchor="middle">02/12</text><text x="684.0" y="176" text-anchor="middle">03/12</text><text x="844.0" y="176" text-anchor="middle">05/12</text></svg></div>
+      <div class="glass chartbox rise"><h3>المشتركون عبر الوقت</h3><div class="legend"><span class="leg"><i style="background:#ff5a4e"></i>Impossible Engineering</span><span class="leg"><i style="background:#f5a623"></i>هندسة المستحيل</span><span class="leg"><i style="background:#30c48d"></i>Satisfying Art Studio</span><span class="leg"><i style="background:#0a84ff"></i>Daily AI Brief</span><span class="leg"><i style="background:#bf5af2"></i>ليه كدا؟</span></div><svg viewBox="0 0 860 184" class="chart"><line x1="44" y1="121.5" x2="844" y2="121.5"/><text x="38" y="125.5" text-anchor="end">2</text><line x1="44" y1="87.0" x2="844" y2="87.0"/><text x="38" y="91.0" text-anchor="end">5</text><line x1="44" y1="52.5" x2="844" y2="52.5"/><text x="38" y="56.5" text-anchor="end">8</text><line x1="44" y1="18.0" x2="844" y2="18.0"/><text x="38" y="22.0" text-anchor="end">11</text><path class="ln" d="M44.0,130.9 L44.9,130.9 L49.7,130.9 L54.4,130.9 L59.1,130.9 L63.8,130.9 L68.5,130.9 L73.2,130.9 L77.9,130.9 L82.6,130.9 L87.3,130.9 L92.0,130.9 L96.7,130.9 L101.4,130.9 L106.2,130.9 L111.3,130.9 L111.4,130.9 L115.6,130.9 L120.3,130.9 L125.0,130.9 L129.7,130.9 L134.4,130.9 L139.1,130.9 L143.8,130.9 L148.6,130.9 L153.3,130.9 L158.0,130.9 L162.7,130.9 L167.4,130.9 L172.1,130.9 L181.5,130.9 L186.2,130.9 L190.9,130.9 L195.6,130.9 L200.3,130.9 L205.1,130.9 L209.8,118.4 L214.5,118.4 L219.2,130.9 L223.9,130.9 L228.6,130.9 L233.3,130.9 L238.0,130.9 L242.7,130.9 L247.4,130.9 L252.2,130.9 L256.9,130.9 L261.6,130.9 L266.3,130.9 L271.0,130.9 L275.7,130.9 L280.4,130.9 L285.7,130.9 L289.8,130.9 L294.5,130.9 L299.2,130.9 L308.6,130.9 L313.3,130.9 L322.8,130.9 L324.5,130.9 L324.8,130.9 L327.5,130.9 L332.2,130.9 L336.9,130.9 L341.6,130.9 L346.3,130.9 L351.1,130.9 L355.8,130.9 L360.5,130.9 L365.2,130.9 L369.9,130.9 L374.6,130.9 L379.3,130.9 L384.0,130.9 L388.7,130.9 L393.4,130.9 L398.2,130.9 L402.9,118.4 L407.6,118.4 L412.3,118.4 L417.0,130.9 L421.7,130.9 L426.4,130.9 L431.1,130.9 L435.8,130.9 L440.5,130.9 L445.3,130.9 L449.9,130.9 L454.7,130.9 L459.4,130.9 L468.8,130.9 L473.5,130.9 L478.3,130.9 L482.9,130.9 L487.7,130.9 L492.4,130.9 L497.2,130.9 L501.9,130.9 L506.6,130.9 L511.3,130.9 L520.7,130.9 L525.4,130.9 L530.1,130.9 L534.8,130.9 L544.3,130.9 L549.0,130.9 L553.8,130.9 L559.8,130.9 L564.7,130.9 L567.8,130.9 L572.5,130.9 L577.2,130.9 L586.6,130.9 L591.4,130.9 L596.1,130.9 L605.5,130.9 L610.2,130.9 L614.9,130.9 L619.6,130.9 L624.3,130.9 L629.1,130.9 L633.7,130.9 L638.5,130.9 L643.2,130.9 L647.9,130.9 L652.6,130.9 L657.4,130.9 L662.1,130.9 L671.4,130.9 L676.1,130.9 L685.5,130.9 L690.2,130.9 L694.9,130.9 L698.3,130.9 L699.7,130.9 L704.4,130.9 L706.8,130.9 L709.1,130.9 L713.8,130.9 L718.5,130.9 L723.2,130.9 L727.9,130.9 L732.7,130.9 L737.3,130.9 L742.0,130.9 L746.7,130.9 L751.4,130.9 L756.2,130.9 L760.9,130.9 L765.7,130.9 L768.4,130.9 L770.3,130.9 L775.0,130.9 L779.8,130.9 L784.4,130.9 L787.3,130.9 L793.8,130.9 L798.5,130.9 L803.2,130.9 L807.9,130.9 L812.6,130.9 L817.4,130.9 L822.2,130.9 L826.8,130.9 L831.5,130.9 L836.2,130.9 L844.0,130.9" fill="none" stroke="#ff5a4e" stroke-width="2.4" stroke-linejoin="round"/><circle cx="844.0" cy="130.9" r="4" fill="#ff5a4e"/><path class="ln" d="M44.0,130.9 L44.9,130.9 L49.7,130.9 L54.4,130.9 L59.1,130.9 L63.8,130.9 L68.5,130.9 L73.2,130.9 L77.9,130.9 L82.6,130.9 L87.3,130.9 L92.0,130.9 L96.7,130.9 L101.4,130.9 L106.2,130.9 L111.3,130.9 L111.4,130.9 L115.6,130.9 L120.3,130.9 L125.0,130.9 L129.7,130.9 L134.4,130.9 L139.1,130.9 L143.8,130.9 L148.6,130.9 L153.3,130.9 L158.0,130.9 L162.7,130.9 L167.4,130.9 L172.1,130.9 L181.5,130.9 L186.2,130.9 L190.9,130.9 L195.6,130.9 L200.3,130.9 L205.1,130.9 L209.8,130.9 L214.5,130.9 L219.2,130.9 L223.9,130.9 L228.6,130.9 L233.3,130.9 L238.0,130.9 L242.7,130.9 L247.4,130.9 L252.2,130.9 L256.9,130.9 L261.6,130.9 L266.3,130.9 L271.0,130.9 L275.7,130.9 L280.4,130.9 L285.7,130.9 L289.8,130.9 L294.5,130.9 L299.2,130.9 L308.6,130.9 L313.3,130.9 L322.8,130.9 L324.5,130.9 L324.8,130.9 L327.5,130.9 L332.2,130.9 L336.9,130.9 L341.6,130.9 L346.3,130.9 L351.1,130.9 L355.8,130.9 L360.5,130.9 L365.2,130.9 L369.9,130.9 L374.6,130.9 L379.3,130.9 L384.0,130.9 L388.7,130.9 L393.4,130.9 L398.2,130.9 L402.9,130.9 L407.6,130.9 L412.3,130.9 L417.0,130.9 L421.7,130.9 L426.4,130.9 L431.1,130.9 L435.8,130.9 L440.5,130.9 L445.3,130.9 L449.9,130.9 L454.7,130.9 L459.4,130.9 L468.8,130.9 L473.5,130.9 L478.3,130.9 L482.9,130.9 L487.7,130.9 L492.4,130.9 L497.2,130.9 L501.9,130.9 L506.6,130.9 L511.3,130.9 L520.7,130.9 L525.4,130.9 L530.1,130.9 L534.8,130.9 L544.3,130.9 L549.0,130.9 L553.8,130.9 L559.8,130.9 L564.7,130.9 L567.8,130.9 L572.5,130.9 L577.2,130.9 L586.6,130.9 L591.4,130.9 L596.1,130.9 L605.5,130.9 L610.2,130.9 L614.9,130.9 L619.6,130.9 L624.3,130.9 L629.1,130.9 L633.7,130.9 L638.5,130.9 L643.2,130.9 L647.9,130.9 L652.6,130.9 L657.4,130.9 L662.1,130.9 L671.4,130.9 L676.1,130.9 L685.5,130.9 L690.2,130.9 L694.9,130.9 L698.3,130.9 L699.7,130.9 L704.4,130.9 L706.8,130.9 L709.1,130.9 L713.8,130.9 L718.5,130.9 L723.2,130.9 L727.9,130.9 L732.7,130.9 L737.3,130.9 L742.0,130.9 L746.7,130.9 L751.4,130.9 L756.2,130.9 L760.9,130.9 L765.7,130.9 L768.4,130.9 L770.3,130.9 L775.0,130.9 L779.8,130.9 L784.4,130.9 L787.3,130.9 L793.8,130.9 L798.5,130.9 L803.2,130.9 L807.9,130.9 L812.6,130.9 L817.4,130.9 L822.2,130.9 L826.8,130.9 L831.5,130.9 L836.2,130.9 L844.0,130.9" fill="none" stroke="#f5a623" stroke-width="2.4" stroke-linejoin="round"/><circle cx="844.0" cy="130.9" r="4" fill="#f5a623"/><path class="ln" d="M44.0,68.2 L44.9,68.2 L49.7,68.2 L54.4,68.2 L59.1,68.2 L63.8,68.2 L68.5,68.2 L73.2,68.2 L77.9,68.2 L82.6,68.2 L87.3,68.2 L92.0,68.2 L96.7,68.2 L101.4,68.2 L106.2,68.2 L111.3,68.2 L111.4,68.2 L115.6,68.2 L120.3,68.2 L125.0,55.6 L129.7,55.6 L134.4,55.6 L139.1,55.6 L143.8,55.6 L148.6,55.6 L153.3,55.6 L158.0,55.6 L162.7,55.6 L167.4,55.6 L172.1,55.6 L181.5,55.6 L186.2,55.6 L190.9,55.6 L195.6,55.6 L200.3,55.6 L205.1,55.6 L209.8,55.6 L214.5,55.6 L219.2,43.1 L223.9,43.1 L228.6,43.1 L233.3,43.1 L238.0,43.1 L242.7,43.1 L247.4,43.1 L252.2,43.1 L256.9,43.1 L261.6,43.1 L266.3,43.1 L271.0,43.1 L275.7,43.1 L280.4,43.1 L285.7,43.1 L289.8,30.5 L294.5,30.5 L299.2,30.5 L308.6,30.5 L313.3,30.5 L322.8,30.5 L324.5,30.5 L324.8,30.5 L327.5,30.5 L332.2,30.5 L336.9,30.5 L341.6,30.5 L346.3,30.5 L351.1,30.5 L355.8,30.5 L360.5,30.5 L365.2,30.5 L369.9,30.5 L374.6,30.5 L379.3,30.5 L384.0,30.5 L388.7,30.5 L393.4,30.5 L398.2,30.5 L402.9,30.5 L407.6,30.5 L412.3,30.5 L417.0,30.5 L421.7,30.5 L426.4,30.5 L431.1,30.5 L435.8,30.5 L440.5,30.5 L445.3,30.5 L449.9,30.5 L454.7,30.5 L459.4,30.5 L468.8,30.5 L473.5,30.5 L478.3,30.5 L482.9,30.5 L487.7,30.5 L492.4,30.5 L497.2,30.5 L501.9,30.5 L506.6,30.5 L511.3,30.5 L520.7,30.5 L525.4,30.5 L530.1,30.5 L534.8,30.5 L544.3,30.5 L549.0,30.5 L553.8,30.5 L559.8,30.5 L564.7,30.5 L567.8,30.5 L572.5,30.5 L577.2,30.5 L586.6,30.5 L591.4,30.5 L596.1,30.5 L605.5,30.5 L610.2,30.5 L614.9,30.5 L619.6,30.5 L624.3,30.5 L629.1,30.5 L633.7,30.5 L638.5,30.5 L643.2,30.5 L647.9,30.5 L652.6,30.5 L657.4,30.5 L662.1,30.5 L671.4,30.5 L676.1,30.5 L685.5,30.5 L690.2,30.5 L694.9,30.5 L698.3,18.0 L699.7,18.0 L704.4,18.0 L706.8,18.0 L709.1,18.0 L713.8,18.0 L718.5,18.0 L723.2,18.0 L727.9,18.0 L732.7,18.0 L737.3,18.0 L742.0,18.0 L746.7,18.0 L751.4,18.0 L756.2,18.0 L760.9,18.0 L765.7,18.0 L768.4,18.0 L770.3,18.0 L775.0,18.0 L779.8,18.0 L784.4,18.0 L787.3,18.0 L793.8,18.0 L798.5,18.0 L803.2,18.0 L807.9,18.0 L812.6,18.0 L817.4,18.0 L822.2,18.0 L826.8,18.0 L831.5,18.0 L836.2,18.0 L844.0,18.0" fill="none" stroke="#30c48d" stroke-width="2.4" stroke-linejoin="round"/><circle cx="844.0" cy="18.0" r="4" fill="#30c48d"/><path class="ln" d="M718.5,80.7 L787.3,68.2 L793.8,68.2 L798.5,68.2 L803.2,68.2 L807.9,68.2 L812.6,68.2 L817.4,68.2 L822.2,68.2 L826.8,68.2 L831.5,68.2 L836.2,68.2 L844.0,68.2" fill="none" stroke="#0a84ff" stroke-width="2.4" stroke-linejoin="round"/><circle cx="844.0" cy="68.2" r="4" fill="#0a84ff"/><path class="ln" d="M718.5,143.5 L787.3,143.5 L793.8,143.5 L798.5,143.5 L803.2,143.5 L807.9,143.5 L812.6,143.5 L817.4,143.5 L822.2,143.5 L826.8,143.5 L831.5,143.5 L836.2,143.5 L844.0,143.5" fill="none" stroke="#bf5af2" stroke-width="2.4" stroke-linejoin="round"/><circle cx="844.0" cy="143.5" r="4" fill="#bf5af2"/><text x="44.0" y="176" text-anchor="middle">27/11</text><text x="204.0" y="176" text-anchor="middle">29/11</text><text x="364.0" y="176" text-anchor="middle">30/11</text><text x="524.0" y="176" text-anchor="middle">02/12</text><text x="684.0" y="176" text-anchor="middle">03/12</text><text x="844.0" y="176" text-anchor="middle">05/12</text></svg></div>
+    </section>
+
+    <section id="videos">
+      <h2>المقاطع</h2>
+      <a class="best glass rise" href="https://youtube.com/shorts/E6UzPVkloxw" target="_blank" rel="noopener"><span class="bl">🏆 أعلى فيديو مشاهدات</span><span class="bt2">Sand Painting Reveal: Desert Hawk Hero 🦅 #satisfying #sandart #shorts</span><span class="bv">1,500 مشاهدة · Satisfying Art Studio</span></a>
+      <section class="glass tbl rise" id="tbl-IEEN"><h3><span class="tag" style="background:#ff5a4e">IE EN</span>Impossible Engineering<small>3,051 مشاهدة · 2 مشترك</small></h3><table><tbody><tr><td class="rank">1</td><td class="title"><a href="https://youtube.com/shorts/nMCHB9vaKEY" target="_blank" rel="noopener">Where did the dirt from the Channel Tunnel go? 🚇⛰️ #shorts</a><div class="bar"><div class="fill" style="width:100.0%;background:#ff5a4e"></div></div></td><td class="views">1,400</td></tr><tr><td class="rank">2</td><td class="title"><a href="https://youtube.com/shorts/07eUFqkMAcw" target="_blank" rel="noopener">How long would it take to move Mount Everest? 🏔️</a><div class="bar"><div class="fill" style="width:46.8%;background:#ff5a4e"></div></div></td><td class="views">655</td></tr><tr><td class="rank">3</td><td class="title"><a href="https://youtube.com/shorts/-FkL6xCIXrM" target="_blank" rel="noopener">How far does Big Ben&#x27;s minute hand travel in a year? 🕰️ #shorts</a><div class="bar"><div class="fill" style="width:20.8%;background:#ff5a4e"></div></div></td><td class="views">291</td></tr><tr><td class="rank">4</td><td class="title"><a href="https://youtube.com/shorts/OhY0kimFUTQ" target="_blank" rel="noopener">How many tiles cover the Sydney Opera House roof?</a><div class="bar"><div class="fill" style="width:12.9%;background:#ff5a4e"></div></div></td><td class="views">180</td></tr><tr><td class="rank">5</td><td class="title"><a href="https://youtube.com/shorts/52pcYTowNGY" target="_blank" rel="noopener">How thin is the skin of the Statue of Liberty? 🗽 #shorts</a><div class="bar"><div class="fill" style="width:9.1%;background:#ff5a4e"></div></div></td><td class="views">127</td></tr><tr><td class="rank">6</td><td class="title"><a href="https://youtube.com/shorts/YcbLjr-HEv4" target="_blank" rel="noopener">How much paint does the Eiffel Tower need? 🗼🎨 #shorts</a><div class="bar"><div class="fill" style="width:7.9%;background:#ff5a4e"></div></div></td><td class="views">110</td></tr><tr><td class="rank">7</td><td class="title"><a href="https://youtube.com/shorts/Ba0UYDkX798" target="_blank" rel="noopener">How long has the Sagrada Familia been under construction? ⛪ #shorts</a><div class="bar"><div class="fill" style="width:6.2%;background:#ff5a4e"></div></div></td><td class="views">87</td></tr><tr><td class="rank">8</td><td class="title"><a href="https://youtube.com/shorts/lYcIwKDYLM0" target="_blank" rel="noopener">How much of a mountain did 400 people blast away? ⛰️💥 #shorts</a><div class="bar"><div class="fill" style="width:2.9%;background:#ff5a4e"></div></div></td><td class="views">41</td></tr><tr><td class="rank">9</td><td class="title"><a href="https://youtube.com/shorts/y6wPHDMimvI" target="_blank" rel="noopener">How do you drive an Airbus A380 through 21 villages? ✈️</a><div class="bar"><div class="fill" style="width:1.7%;background:#ff5a4e"></div></div></td><td class="views">24</td></tr><tr><td class="rank">10</td><td class="title"><a href="https://youtube.com/shorts/HMYmFhlyV7A" target="_blank" rel="noopener">How many people could the Colosseum hold? 🏟️ #shorts</a><div class="bar"><div class="fill" style="width:0.9%;background:#ff5a4e"></div></div></td><td class="views">13</td></tr><tr class="hid"><td class="rank">11</td><td class="title"><a href="https://youtube.com/shorts/rDwwEDVnUY8" target="_blank" rel="noopener">How much wire is inside the Akashi Kaikyo Bridge? 🌉 #shorts</a><div class="bar"><div class="fill" style="width:0.9%;background:#ff5a4e"></div></div></td><td class="views">12</td></tr><tr class="hid"><td class="rank">12</td><td class="title"><a href="https://youtube.com/shorts/TV6b2MvE3ks" target="_blank" rel="noopener">How many glass panels cover each Petronas Tower? 🏙️ #shorts</a><div class="bar"><div class="fill" style="width:0.9%;background:#ff5a4e"></div></div></td><td class="views">12</td></tr><tr class="hid"><td class="rank">13</td><td class="title"><a href="https://youtube.com/shorts/2dcZaD0DLX4" target="_blank" rel="noopener">How do you save 6,000 wild animals from a rising lake? 🐘</a><div class="bar"><div class="fill" style="width:0.8%;background:#ff5a4e"></div></div></td><td class="views">11</td></tr><tr class="hid"><td class="rank">14</td><td class="title"><a href="https://youtube.com/shorts/Ap9bM-vHHzE" target="_blank" rel="noopener">How Many Days to Walk the Great Wall of China?</a><div class="bar"><div class="fill" style="width:0.7%;background:#ff5a4e"></div></div></td><td class="views">10</td></tr><tr class="hid"><td class="rank">15</td><td class="title"><a href="https://youtube.com/shorts/hbbSxH8sceM" target="_blank" rel="noopener">How much rock sits on top of the world&#x27;s deepest railway tunnel? 🚆⛰️ #shorts</a><div class="bar"><div class="fill" style="width:0.6%;background:#ff5a4e"></div></div></td><td class="views">9</td></tr><tr class="hid"><td class="rank">16</td><td class="title"><a href="https://youtube.com/shorts/Qkb7NFYp_io" target="_blank" rel="noopener">How strong were the Brooklyn Bridge&#x27;s foundations? 🌉 #shorts</a><div class="bar"><div class="fill" style="width:0.6%;background:#ff5a4e"></div></div></td><td class="views">8</td></tr><tr class="hid"><td class="rank">17</td><td class="title"><a href="https://youtube.com/shorts/K7la8QDfrOg" target="_blank" rel="noopener">How tall is the Millau Viaduct? 🌉 #shorts</a><div class="bar"><div class="fill" style="width:0.6%;background:#ff5a4e"></div></div></td><td class="views">8</td></tr><tr class="hid"><td class="rank">18</td><td class="title"><a href="https://youtube.com/shorts/AqeKcQZt5Bg" target="_blank" rel="noopener">How many rivets hold the Sydney Harbour Bridge together? 🌉 #shorts</a><div class="bar"><div class="fill" style="width:0.5%;background:#ff5a4e"></div></div></td><td class="views">7</td></tr><tr class="hid"><td class="rank">19</td><td class="title"><a href="https://youtube.com/shorts/V5dvTN7dvkU" target="_blank" rel="noopener">How Do You Move a 50-Ton Stone 900 km? (Great Pyramid)</a><div class="bar"><div class="fill" style="width:0.5%;background:#ff5a4e"></div></div></td><td class="views">7</td></tr><tr class="hid"><td class="rank">20</td><td class="title"><a href="https://youtube.com/shorts/RrVUj5Om5N4" target="_blank" rel="noopener">What if the Eiffel Tower was meant to be torn down? 🗼</a><div class="bar"><div class="fill" style="width:0.5%;background:#ff5a4e"></div></div></td><td class="views">7</td></tr><tr class="hid"><td class="rank">21</td><td class="title"><a href="https://youtube.com/shorts/4daasOIHqmI" target="_blank" rel="noopener">How many rivets hold the Golden Gate Bridge together? 🌉 #shorts</a><div class="bar"><div class="fill" style="width:0.4%;background:#ff5a4e"></div></div></td><td class="views">6</td></tr><tr class="hid"><td class="rank">22</td><td class="title"><a href="https://youtube.com/shorts/rC8-dqWv2FM" target="_blank" rel="noopener">Is the Hoover Dam almost one whole pyramid?</a><div class="bar"><div class="fill" style="width:0.3%;background:#ff5a4e"></div></div></td><td class="views">4</td></tr><tr class="hid"><td class="rank">23</td><td class="title"><a href="https://youtube.com/shorts/scahIFxPTWI" target="_blank" rel="noopener">What if a whole town had to move for the iron under it? 🏚️</a><div class="bar"><div class="fill" style="width:0.3%;background:#ff5a4e"></div></div></td><td class="views">4</td></tr><tr class="hid"><td class="rank">24</td><td class="title"><a href="https://youtube.com/shorts/8sFvtzvwCm0" target="_blank" rel="noopener">Is the Titanic taller than the Eiffel Tower?</a><div class="bar"><div class="fill" style="width:0.2%;background:#ff5a4e"></div></div></td><td class="views">3</td></tr><tr class="hid"><td class="rank">25</td><td class="title"><a href="https://youtube.com/shorts/nEYEcf_oOpE" target="_blank" rel="noopener">How do you move a 672-ton wooden church 5 km? #shorts</a><div class="bar"><div class="fill" style="width:0.2%;background:#ff5a4e"></div></div></td><td class="views">3</td></tr><tr class="hid"><td class="rank">26</td><td class="title"><a href="https://youtube.com/shorts/VY0vs9eBWr8" target="_blank" rel="noopener">How fast was the Empire State Building built? 🏙️ #shorts</a><div class="bar"><div class="fill" style="width:0.1%;background:#ff5a4e"></div></div></td><td class="views">2</td></tr><tr class="hid"><td class="rank">27</td><td class="title"><a href="https://youtube.com/shorts/gHuxlot-iPY" target="_blank" rel="noopener">How long would Hoover Dam&#x27;s concrete take to cool? 🏗️ #shorts</a><div class="bar"><div class="fill" style="width:0.1%;background:#ff5a4e"></div></div></td><td class="views">2</td></tr><tr class="hid"><td class="rank">28</td><td class="title"><a href="https://youtube.com/shorts/-CZIKpzFptI" target="_blank" rel="noopener">How old is the world&#x27;s biggest unreinforced concrete dome? 🏛️ #shorts</a><div class="bar"><div class="fill" style="width:0.1%;background:#ff5a4e"></div></div></td><td class="views">2</td></tr><tr class="hid"><td class="rank">29</td><td class="title"><a href="https://youtube.com/shorts/iXNB5WVESQo" target="_blank" rel="noopener">How many pyramids of dirt did the Panama Canal move?</a><div class="bar"><div class="fill" style="width:0.1%;background:#ff5a4e"></div></div></td><td class="views">2</td></tr><tr class="hid"><td class="rank">30</td><td class="title"><a href="https://youtube.com/shorts/Grl8jvURImU" target="_blank" rel="noopener">Could one truck build the Burj Khalifa?</a><div class="bar"><div class="fill" style="width:0.1%;background:#ff5a4e"></div></div></td><td class="views">2</td></tr><tr class="hid"><td class="rank">31</td><td class="title"><a href="https://youtube.com/shorts/z09WT1sKJ60" target="_blank" rel="noopener">How high does the Panama Canal lift a ship? 🚢 #shorts</a><div class="bar"><div class="fill" style="width:0.1%;background:#ff5a4e"></div></div></td><td class="views">1</td></tr><tr class="hid"><td class="rank">32</td><td class="title"><a href="https://youtube.com/shorts/jowkKQ5wLD0" target="_blank" rel="noopener">How heavy is the ball that protects Taipei 101 from the wind?</a><div class="bar"><div class="fill" style="width:0.1%;background:#ff5a4e"></div></div></td><td class="views">1</td></tr><tr class="hid"><td class="rank">33</td><td class="title"><a href="https://youtube.com/shorts/irlAjCI4sk0" target="_blank" rel="noopener">How many bricks did the Empire State Building need?</a><div class="bar"><div class="fill" style="width:0.0%;background:#ff5a4e"></div></div></td><td class="views">0</td></tr><tr class="hid"><td class="rank">34</td><td class="title"><a href="https://youtube.com/shorts/6VQwF4Otn1c" target="_blank" rel="noopener">Could one truck build the Three Gorges Dam?</a><div class="bar"><div class="fill" style="width:0.0%;background:#ff5a4e"></div></div></td><td class="views">0</td></tr><tr class="hid"><td class="rank">35</td><td class="title"><a href="https://youtube.com/shorts/7WLAE7gdXhs" target="_blank" rel="noopener">How much wire is hiding inside the Golden Gate Bridge?</a><div class="bar"><div class="fill" style="width:0.0%;background:#ff5a4e"></div></div></td><td class="views">0</td></tr></tbody></table><button class="more" data-toggle="tbl-IEEN">عرض كل المقاطع (35)</button></section>
+<section class="glass tbl rise" id="tbl-IEAR"><h3><span class="tag" style="background:#f5a623">IE AR</span>هندسة المستحيل<small>99 مشاهدة · 2 مشترك</small></h3><table><tbody><tr><td class="rank">1</td><td class="title"><a href="https://youtube.com/shorts/lRxcZfs7GjI" target="_blank" rel="noopener">كم ساعة مثل ساعة برج مكة تغطي ملعب كرة قدم؟</a><div class="bar"><div class="fill" style="width:100.0%;background:#f5a623"></div></div></td><td class="views">10</td></tr><tr><td class="rank">2</td><td class="title"><a href="https://youtube.com/shorts/1LNz28eSgxk" target="_blank" rel="noopener">كيف تنقل جبل إيفرست من مكانه؟ 🏔️</a><div class="bar"><div class="fill" style="width:100.0%;background:#f5a623"></div></div></td><td class="views">10</td></tr><tr><td class="rank">3</td><td class="title"><a href="https://youtube.com/shorts/o-UDwQjTHgw" target="_blank" rel="noopener">سلك كهرباء طاح على سيارتك، تنزل؟</a><div class="bar"><div class="fill" style="width:80.0%;background:#f5a623"></div></div></td><td class="views">8</td></tr><tr><td class="rank">4</td><td class="title"><a href="https://youtube.com/shorts/_Lf2rlgAwIA" target="_blank" rel="noopener">وين راح تراب نفق المانش؟ 🚇⛰️ #shorts</a><div class="bar"><div class="fill" style="width:70.0%;background:#f5a623"></div></div></td><td class="views">7</td></tr><tr><td class="rank">5</td><td class="title"><a href="https://youtube.com/shorts/3c8yfxi2H-M" target="_blank" rel="noopener">شاحنة وحدة تقدر تبني سد الخوانق الثلاثة؟</a><div class="bar"><div class="fill" style="width:60.0%;background:#f5a623"></div></div></td><td class="views">6</td></tr><tr><td class="rank">6</td><td class="title"><a href="https://youtube.com/shorts/8OnjMZQg9l0" target="_blank" rel="noopener">كيف تنقل طيارة إيرباص A380 عبر الطرق العادية؟ ✈️</a><div class="bar"><div class="fill" style="width:60.0%;background:#f5a623"></div></div></td><td class="views">6</td></tr><tr><td class="rank">7</td><td class="title"><a href="https://youtube.com/shorts/zYU5259u6b8" target="_blank" rel="noopener">كم هرم تراب حفرت قناة بنما؟</a><div class="bar"><div class="fill" style="width:50.0%;background:#f5a623"></div></div></td><td class="views">5</td></tr><tr><td class="rank">8</td><td class="title"><a href="https://youtube.com/shorts/LwwEEq6kyK4" target="_blank" rel="noopener">كيف تنقل حجر 50 طن مسافة 900 كم؟ (الهرم الأكبر)</a><div class="bar"><div class="fill" style="width:50.0%;background:#f5a623"></div></div></td><td class="views">5</td></tr><tr><td class="rank">9</td><td class="title"><a href="https://youtube.com/shorts/SpyXw0DOQOQ" target="_blank" rel="noopener">كم تزن الكرة اللي تحمي برج تايبيه من الرياح؟</a><div class="bar"><div class="fill" style="width:40.0%;background:#f5a623"></div></div></td><td class="views">4</td></tr><tr><td class="rank">10</td><td class="title"><a href="https://youtube.com/shorts/mZnory9U-4E" target="_blank" rel="noopener">كم سلك مخبي داخل جسر البوابة الذهبية؟</a><div class="bar"><div class="fill" style="width:40.0%;background:#f5a623"></div></div></td><td class="views">4</td></tr><tr class="hid"><td class="rank">11</td><td class="title"><a href="https://youtube.com/shorts/TIjMWsSNG48" target="_blank" rel="noopener">كم ترتفع حرارة سيارتك في عشر دقايق تحت الشمس؟ 🚗🔥</a><div class="bar"><div class="fill" style="width:30.0%;background:#f5a623"></div></div></td><td class="views">3</td></tr><tr class="hid"><td class="rank">12</td><td class="title"><a href="https://youtube.com/shorts/6Jyc6Xh_Khg" target="_blank" rel="noopener">لو وقفنا تيتانيك على طرفها، تغلب برج إيفل؟</a><div class="bar"><div class="fill" style="width:30.0%;background:#f5a623"></div></div></td><td class="views">3</td></tr><tr class="hid"><td class="rank">13</td><td class="title"><a href="https://youtube.com/shorts/jCIefEOgeCM" target="_blank" rel="noopener">كيف نقلوا كنيسة وزنها 672 طن خمسة كيلومترات؟ ⛪</a><div class="bar"><div class="fill" style="width:30.0%;background:#f5a623"></div></div></td><td class="views">3</td></tr><tr class="hid"><td class="rank">14</td><td class="title"><a href="https://youtube.com/shorts/BmGDIKmJnZU" target="_blank" rel="noopener">كيف أنقذ الراديو برج إيفل من الإزالة؟ 🗼</a><div class="bar"><div class="fill" style="width:30.0%;background:#f5a623"></div></div></td><td class="views">3</td></tr><tr class="hid"><td class="rank">15</td><td class="title"><a href="https://youtube.com/shorts/sRDPQTO2G3o" target="_blank" rel="noopener">أسرع سيارة شرطة بالعالم: 407 كم/س 🚓 #shorts</a><div class="bar"><div class="fill" style="width:20.0%;background:#f5a623"></div></div></td><td class="views">2</td></tr><tr class="hid"><td class="rank">16</td><td class="title"><a href="https://youtube.com/shorts/pEbW9aZrhwM" target="_blank" rel="noopener">كم يمشي عقرب الدقايق في بيغ بن خلال سنة؟ 🕰️ #shorts</a><div class="bar"><div class="fill" style="width:20.0%;background:#f5a623"></div></div></td><td class="views">2</td></tr><tr class="hid"><td class="rank">17</td><td class="title"><a href="https://youtube.com/shorts/sBAf0z6vwbY" target="_blank" rel="noopener">كم طن من الجبل فجّروه قرابة ٤٠٠ شخص؟ ⛰️💥 #shorts</a><div class="bar"><div class="fill" style="width:20.0%;background:#f5a623"></div></div></td><td class="views">2</td></tr><tr class="hid"><td class="rank">18</td><td class="title"><a href="https://youtube.com/shorts/8wb2TJgfET8" target="_blank" rel="noopener">كم سماكة جلد تمثال الحرية؟ 🗽 #shorts</a><div class="bar"><div class="fill" style="width:20.0%;background:#f5a623"></div></div></td><td class="views">2</td></tr><tr class="hid"><td class="rank">19</td><td class="title"><a href="https://youtube.com/shorts/eZYsfpW9lFY" target="_blank" rel="noopener">كم بلاطة تغطي سقف دار أوبرا سيدني؟</a><div class="bar"><div class="fill" style="width:20.0%;background:#f5a623"></div></div></td><td class="views">2</td></tr><tr class="hid"><td class="rank">20</td><td class="title"><a href="https://youtube.com/shorts/h6lxOtqYGVw" target="_blank" rel="noopener">كيف نقلوا مدينة كاملة ميلين جنوب؟ 🏘️</a><div class="bar"><div class="fill" style="width:20.0%;background:#f5a623"></div></div></td><td class="views">2</td></tr><tr class="hid"><td class="rank">21</td><td class="title"><a href="https://youtube.com/shorts/U0WIuvKuyIE" target="_blank" rel="noopener">كم شخص يسع الكولوسيوم؟ 🏟️ #shorts</a><div class="bar"><div class="fill" style="width:10.0%;background:#f5a623"></div></div></td><td class="views">1</td></tr><tr class="hid"><td class="rank">22</td><td class="title"><a href="https://youtube.com/shorts/X9Bm1pY71Oo" target="_blank" rel="noopener">كم طول الجسر اللي يوصل السعودية بالبحرين؟ 🌉 #shorts</a><div class="bar"><div class="fill" style="width:10.0%;background:#f5a623"></div></div></td><td class="views">1</td></tr><tr class="hid"><td class="rank">23</td><td class="title"><a href="https://youtube.com/shorts/sp4WPahCPdc" target="_blank" rel="noopener">كم تقطع بين مكة والمدينة بساعتين؟ 🚄 #shorts</a><div class="bar"><div class="fill" style="width:10.0%;background:#f5a623"></div></div></td><td class="views">1</td></tr><tr class="hid"><td class="rank">24</td><td class="title"><a href="https://youtube.com/shorts/V4xqdm70PQo" target="_blank" rel="noopener">كم طول أطول مترو بلا سواق في العالم؟ 🚇 #shorts</a><div class="bar"><div class="fill" style="width:10.0%;background:#f5a623"></div></div></td><td class="views">1</td></tr><tr class="hid"><td class="rank">25</td><td class="title"><a href="https://youtube.com/shorts/2Mwtk2fK_zI" target="_blank" rel="noopener">كم لهم يبنون كنيسة ساغرادا فاميليا؟ ⛪ #shorts</a><div class="bar"><div class="fill" style="width:10.0%;background:#f5a623"></div></div></td><td class="views">1</td></tr><tr class="hid"><td class="rank">26</td><td class="title"><a href="https://youtube.com/shorts/8Ac-n8fSkts" target="_blank" rel="noopener">كم دهان يحتاج برج ايفل؟ 🗼🎨 #shorts</a><div class="bar"><div class="fill" style="width:10.0%;background:#f5a623"></div></div></td><td class="views">1</td></tr><tr class="hid"><td class="rank">27</td><td class="title"><a href="https://youtube.com/shorts/xqHiY2ZY-bU" target="_blank" rel="noopener">كم مسمار برشام يمسك جسر ميناء سيدني؟ 🌉 #shorts</a><div class="bar"><div class="fill" style="width:10.0%;background:#f5a623"></div></div></td><td class="views">1</td></tr><tr class="hid"><td class="rank">28</td><td class="title"><a href="https://youtube.com/shorts/33v1216NQJU" target="_blank" rel="noopener">برج بيزا المايل: ٤ درجات، ١٤٥٠٠ طن، ٥٦ متر 🗼 #shorts</a><div class="bar"><div class="fill" style="width:10.0%;background:#f5a623"></div></div></td><td class="views">1</td></tr><tr class="hid"><td class="rank">29</td><td class="title"><a href="https://youtube.com/shorts/Nz1XoWMd0Z4" target="_blank" rel="noopener">شاحنة وحدة تقدر تبني برج خليفة؟</a><div class="bar"><div class="fill" style="width:10.0%;background:#f5a623"></div></div></td><td class="views">1</td></tr><tr class="hid"><td class="rank">30</td><td class="title"><a href="https://youtube.com/shorts/o3O8w_CmLIg" target="_blank" rel="noopener">كيف أنقذوا نحو 6000 حيوان من غرق وادي كاريبا؟ 🐘</a><div class="bar"><div class="fill" style="width:10.0%;background:#f5a623"></div></div></td><td class="views">1</td></tr><tr class="hid"><td class="rank">31</td><td class="title"><a href="https://youtube.com/shorts/9rckes_qk-c" target="_blank" rel="noopener">كم يوم انبنى مبنى إمباير ستيت؟ 🏙️ #shorts</a><div class="bar"><div class="fill" style="width:0.0%;background:#f5a623"></div></div></td><td class="views">0</td></tr><tr class="hid"><td class="rank">32</td><td class="title"><a href="https://youtube.com/shorts/g2Cuw5lIlXQ" target="_blank" rel="noopener">كم برشام يمسك أبراج جسر البوابة الذهبية؟ 🌉 #shorts</a><div class="bar"><div class="fill" style="width:0.0%;background:#f5a623"></div></div></td><td class="views">0</td></tr><tr class="hid"><td class="rank">33</td><td class="title"><a href="https://youtube.com/shorts/UA1g6EjTnk8" target="_blank" rel="noopener">كم سنة تحتاج خرسانة سد هوفر عشان تبرد؟ 🏗️ #shorts</a><div class="bar"><div class="fill" style="width:0.0%;background:#f5a623"></div></div></td><td class="views">0</td></tr><tr class="hid"><td class="rank">34</td><td class="title"><a href="https://youtube.com/shorts/F6IhPLkvtc4" target="_blank" rel="noopener">ذا لاين بطول 170 كم: وش آخر أخبارها؟ 🏙️ #shorts</a><div class="bar"><div class="fill" style="width:0.0%;background:#f5a623"></div></div></td><td class="views">0</td></tr><tr class="hid"><td class="rank">35</td><td class="title"><a href="https://youtube.com/shorts/W5OSy_FYQ24" target="_blank" rel="noopener">كم طوبة احتاج مبنى إمباير ستيت؟</a><div class="bar"><div class="fill" style="width:0.0%;background:#f5a623"></div></div></td><td class="views">0</td></tr><tr class="hid"><td class="rank">36</td><td class="title"><a href="https://youtube.com/shorts/s_FbP21ASPQ" target="_blank" rel="noopener">سد هوفر هو تقريباً هرم كامل؟</a><div class="bar"><div class="fill" style="width:0.0%;background:#f5a623"></div></div></td><td class="views">0</td></tr></tbody></table><button class="more" data-toggle="tbl-IEAR">عرض كل المقاطع (36)</button></section>
+<section class="glass tbl rise" id="tbl-ART"><h3><span class="tag" style="background:#30c48d">ART</span>Satisfying Art Studio<small>41,931 مشاهدة · 11 مشترك</small></h3><table><tbody><tr><td class="rank">1</td><td class="title"><a href="https://youtube.com/shorts/E6UzPVkloxw" target="_blank" rel="noopener">Sand Painting Reveal: Desert Hawk Hero 🦅 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:100.0%;background:#30c48d"></div></div></td><td class="views">1,500</td></tr><tr><td class="rank">2</td><td class="title"><a href="https://youtube.com/shorts/rD9uuSWL-Jk" target="_blank" rel="noopener">Wait for the Last Color to Land This Leap 🌸 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:93.3%;background:#30c48d"></div></div></td><td class="views">1,400</td></tr><tr><td class="rank">3</td><td class="title"><a href="https://youtube.com/shorts/1uv9L--WzLY" target="_blank" rel="noopener">This Golden Hammer Hero Took 5 Colors 🔨 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:93.3%;background:#30c48d"></div></div></td><td class="views">1,400</td></tr><tr><td class="rank">4</td><td class="title"><a href="https://youtube.com/shorts/Zi_MlmbOOPk" target="_blank" rel="noopener">This Fox Hero Strikes a Hip Pose in Pink Sand 🦊💪 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:86.7%;background:#30c48d"></div></div></td><td class="views">1,300</td></tr><tr><td class="rank">5</td><td class="title"><a href="https://youtube.com/shorts/vom1jt1Vkgo" target="_blank" rel="noopener">This Forest Titan Took 4 Colors to Appear 🐗 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:86.7%;background:#30c48d"></div></div></td><td class="views">1,300</td></tr><tr><td class="rank">6</td><td class="title"><a href="https://youtube.com/shorts/AukzFoBmuYE" target="_blank" rel="noopener">❄️ Frost Warden Sand Art Reveal 🧊 So Satisfying! #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:86.7%;background:#30c48d"></div></div></td><td class="views">1,300</td></tr><tr><td class="rank">7</td><td class="title"><a href="https://youtube.com/shorts/viyMSF15JbY" target="_blank" rel="noopener">🛡️ Storm Aegis Sand Art Reveal ⚡ So Satisfying! #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:86.7%;background:#30c48d"></div></div></td><td class="views">1,300</td></tr><tr><td class="rank">8</td><td class="title"><a href="https://youtube.com/shorts/iKFGqhxaD3U" target="_blank" rel="noopener">Count the Quills Before He Vanishes 🦔 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:80.0%;background:#30c48d"></div></div></td><td class="views">1,200</td></tr><tr><td class="rank">9</td><td class="title"><a href="https://youtube.com/shorts/W_gcVA83wQA" target="_blank" rel="noopener">Green Sand Builds a Storm Armor Hero ⚡ #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:80.0%;background:#30c48d"></div></div></td><td class="views">1,200</td></tr><tr><td class="rank">10</td><td class="title"><a href="https://youtube.com/shorts/R82Touow68U" target="_blank" rel="noopener">This Hero Carries a Golden Hammer Made of Sand 🔨 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:80.0%;background:#30c48d"></div></div></td><td class="views">1,200</td></tr><tr class="hid"><td class="rank">11</td><td class="title"><a href="https://youtube.com/shorts/GHMyGUzdUDY" target="_blank" rel="noopener">Can Sand Build a Robot Hero? ⚙️ #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:80.0%;background:#30c48d"></div></div></td><td class="views">1,200</td></tr><tr class="hid"><td class="rank">12</td><td class="title"><a href="https://youtube.com/shorts/7PRLKEi06vM" target="_blank" rel="noopener">🔥 Ember Wing Sand Art Reveal 🦅 So Satisfying! #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:80.0%;background:#30c48d"></div></div></td><td class="views">1,200</td></tr><tr class="hid"><td class="rank">13</td><td class="title"><a href="https://youtube.com/shorts/RidkUlJ5KXs" target="_blank" rel="noopener">Lightning Hero Sand Art ⚡ Watch Till the End #satisfying #shorts</a><div class="bar"><div class="fill" style="width:80.0%;background:#30c48d"></div></div></td><td class="views">1,200</td></tr><tr class="hid"><td class="rank">14</td><td class="title"><a href="https://youtube.com/shorts/MWDj8qoEfW4" target="_blank" rel="noopener">Lava Rock Golem in Sand 🔥 Oddly Satisfying Reveal #shorts</a><div class="bar"><div class="fill" style="width:80.0%;background:#30c48d"></div></div></td><td class="views">1,200</td></tr><tr class="hid"><td class="rank">15</td><td class="title"><a href="https://youtube.com/shorts/8MkSiBi6ZYM" target="_blank" rel="noopener">Guess the Hero Before the Mane Lands 🦁 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:73.3%;background:#30c48d"></div></div></td><td class="views">1,100</td></tr><tr class="hid"><td class="rank">16</td><td class="title"><a href="https://youtube.com/shorts/OAxmfZyoPjc" target="_blank" rel="noopener">Lime Sand Gets This Robot Hero Ready for Battle 🤖⚙️ #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:73.3%;background:#30c48d"></div></div></td><td class="views">1,100</td></tr><tr class="hid"><td class="rank">17</td><td class="title"><a href="https://youtube.com/shorts/L3u-x12DsQk" target="_blank" rel="noopener">Ice Armor Hero Raises His Fist From Blue Sand ❄️✊ #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:73.3%;background:#30c48d"></div></div></td><td class="views">1,100</td></tr><tr class="hid"><td class="rank">18</td><td class="title"><a href="https://youtube.com/shorts/kEa6JxNXSOA" target="_blank" rel="noopener">Pink Sand Turns Into a Fox Hero 🦊 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:73.3%;background:#30c48d"></div></div></td><td class="views">1,100</td></tr><tr class="hid"><td class="rank">19</td><td class="title"><a href="https://youtube.com/shorts/C80AghcnyBA" target="_blank" rel="noopener">The Wolf&#x27;s Fangs Arrive Before His Silver Boots 🐺 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:66.7%;background:#30c48d"></div></div></td><td class="views">1,000</td></tr><tr class="hid"><td class="rank">20</td><td class="title"><a href="https://youtube.com/shorts/0o9Tr6m5nX4" target="_blank" rel="noopener">One Horn Gives This Hero Away 🦏 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:66.7%;background:#30c48d"></div></div></td><td class="views">1,000</td></tr><tr class="hid"><td class="rank">21</td><td class="title"><a href="https://youtube.com/shorts/LJhUxzEi3P0" target="_blank" rel="noopener">Nobody Expected a Gecko Under the Glue 🦎 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:66.7%;background:#30c48d"></div></div></td><td class="views">1,000</td></tr><tr class="hid"><td class="rank">22</td><td class="title"><a href="https://youtube.com/shorts/UdniDwQ8V7A" target="_blank" rel="noopener">Blue Sand Builds an Ice Armor Hero in a Victory Pose ❄️✊ #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:66.7%;background:#30c48d"></div></div></td><td class="views">1,000</td></tr><tr class="hid"><td class="rank">23</td><td class="title"><a href="https://youtube.com/shorts/X8zmVhl3Rtc" target="_blank" rel="noopener">Red and Orange Sand Light Up a Phoenix Hero 🔥 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:66.7%;background:#30c48d"></div></div></td><td class="views">1,000</td></tr><tr class="hid"><td class="rank">24</td><td class="title"><a href="https://youtube.com/shorts/f8NlxilS8OI" target="_blank" rel="noopener">Watch This Boar Titan Flex Out of Sand 🐗💪 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:66.7%;background:#30c48d"></div></div></td><td class="views">1,000</td></tr><tr class="hid"><td class="rank">25</td><td class="title"><a href="https://youtube.com/shorts/mO-6rN8LqvY" target="_blank" rel="noopener">Count the Teeth Before the Jaws Close 🐊 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:66.6%;background:#30c48d"></div></div></td><td class="views">999</td></tr><tr class="hid"><td class="rank">26</td><td class="title"><a href="https://youtube.com/shorts/WV3V3ZahHqQ" target="_blank" rel="noopener">A Green Shell Lands Behind Yellow Sand 🐢 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:65.4%;background:#30c48d"></div></div></td><td class="views">981</td></tr><tr class="hid"><td class="rank">27</td><td class="title"><a href="https://youtube.com/shorts/arIpHAzL2p0" target="_blank" rel="noopener">Whose Ears Are Hiding Above This Red Suit? 🐇 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:63.9%;background:#30c48d"></div></div></td><td class="views">959</td></tr><tr class="hid"><td class="rank">28</td><td class="title"><a href="https://youtube.com/shorts/Wo8CFg_Rd3g" target="_blank" rel="noopener">Silver Fur Appears on a Gorilla in a Lime Suit 🦍 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:61.4%;background:#30c48d"></div></div></td><td class="views">921</td></tr><tr class="hid"><td class="rank">29</td><td class="title"><a href="https://youtube.com/shorts/uVHZTwKIDaw" target="_blank" rel="noopener">Two Gold Horns Rise From Blue Sand 🐂 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:61.2%;background:#30c48d"></div></div></td><td class="views">918</td></tr><tr class="hid"><td class="rank">30</td><td class="title"><a href="https://youtube.com/shorts/7DVFlFX20YM" target="_blank" rel="noopener">Copper Scales Stack Up on a Pangolin 🍂 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:60.8%;background:#30c48d"></div></div></td><td class="views">912</td></tr><tr class="hid"><td class="rank">31</td><td class="title"><a href="https://youtube.com/shorts/MOV--JCV7cM" target="_blank" rel="noopener">Dozens of Feather Eyes Open in Sand 🦚 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:60.0%;background:#30c48d"></div></div></td><td class="views">900</td></tr><tr class="hid"><td class="rank">32</td><td class="title"><a href="https://youtube.com/shorts/YNW6hKDNS2U" target="_blank" rel="noopener">These Tentacles Appear in One Second 🐙 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:58.9%;background:#30c48d"></div></div></td><td class="views">884</td></tr><tr class="hid"><td class="rank">33</td><td class="title"><a href="https://youtube.com/shorts/ldYcGmgucRM" target="_blank" rel="noopener">Huge Antlers Are Hiding Under Orange Sand 🦌 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:56.9%;background:#30c48d"></div></div></td><td class="views">854</td></tr><tr class="hid"><td class="rank">34</td><td class="title"><a href="https://youtube.com/shorts/eCNTuO-li0U" target="_blank" rel="noopener">Watch This Orange Beak Take Shape 🦜 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:56.5%;background:#30c48d"></div></div></td><td class="views">847</td></tr><tr class="hid"><td class="rank">35</td><td class="title"><a href="https://youtube.com/shorts/NVA6oXwVaLg" target="_blank" rel="noopener">Orange Sand, Then Two Giant Pointed Ears 🦇 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:55.9%;background:#30c48d"></div></div></td><td class="views">838</td></tr><tr class="hid"><td class="rank">36</td><td class="title"><a href="https://youtube.com/shorts/bNLVBT3KWBw" target="_blank" rel="noopener">Can Sand Make an Archer? 🏹 Satisfying Reveal #sandart #satisfying #shorts</a><div class="bar"><div class="fill" style="width:49.9%;background:#30c48d"></div></div></td><td class="views">748</td></tr><tr class="hid"><td class="rank">37</td><td class="title"><a href="https://youtube.com/shorts/3leKfSHIjvA" target="_blank" rel="noopener">Which Insect Hides Two Blades Here? #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:32.3%;background:#30c48d"></div></div></td><td class="views">484</td></tr><tr class="hid"><td class="rank">38</td><td class="title"><a href="https://youtube.com/shorts/gmdUC4ygjBI" target="_blank" rel="noopener">Which Cat Has Stripes on Its Fists? 🐯 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:26.3%;background:#30c48d"></div></div></td><td class="views">394</td></tr><tr class="hid"><td class="rank">39</td><td class="title"><a href="https://youtube.com/shorts/1GmvGYfQeO8" target="_blank" rel="noopener">Two Tiny Tusks on a Pink Hippo 🦛 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:23.3%;background:#30c48d"></div></div></td><td class="views">350</td></tr><tr class="hid"><td class="rank">40</td><td class="title"><a href="https://youtube.com/shorts/9xC_DDBVgmE" target="_blank" rel="noopener">Blue Sand, Then a Long Ivory Tusk 🌊 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:23.1%;background:#30c48d"></div></div></td><td class="views">347</td></tr><tr class="hid"><td class="rank">41</td><td class="title"><a href="https://youtube.com/shorts/QNG6rnJb714" target="_blank" rel="noopener">Big Ears and a Trunk Made of Sand 🐘 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:19.9%;background:#30c48d"></div></div></td><td class="views">298</td></tr><tr class="hid"><td class="rank">42</td><td class="title"><a href="https://youtube.com/shorts/KlNs3h8-6PI" target="_blank" rel="noopener">A Grizzly Snout Appears After the Purple 🐻 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:18.2%;background:#30c48d"></div></div></td><td class="views">273</td></tr><tr class="hid"><td class="rank">43</td><td class="title"><a href="https://youtube.com/shorts/aagPbS1HbXo" target="_blank" rel="noopener">Gearhart Sand Art Reveal ⚙️ Watch the Gears Appear #satisfying #sandart</a><div class="bar"><div class="fill" style="width:8.1%;background:#30c48d"></div></div></td><td class="views">121</td></tr><tr class="hid"><td class="rank">44</td><td class="title"><a href="https://youtube.com/shorts/dhiSL42BMbo" target="_blank" rel="noopener">Turquoise Sand Draws an Ocean Archer 🏹 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:5.0%;background:#30c48d"></div></div></td><td class="views">75</td></tr><tr class="hid"><td class="rank">45</td><td class="title"><a href="https://youtube.com/shorts/9FM6PUc02TM" target="_blank" rel="noopener">Green Sand Folds This Storm Hero&#x27;s Arms Across His Armor ⚡ #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:4.1%;background:#30c48d"></div></div></td><td class="views">61</td></tr><tr class="hid"><td class="rank">46</td><td class="title"><a href="https://youtube.com/shorts/1bIGxhAUMOo" target="_blank" rel="noopener">Can Sand Build a Golden Scarab?</a><div class="bar"><div class="fill" style="width:3.5%;background:#30c48d"></div></div></td><td class="views">53</td></tr><tr class="hid"><td class="rank">47</td><td class="title"><a href="https://youtube.com/shorts/W0DBjBkyub4" target="_blank" rel="noopener">Blink and You&#x27;ll Miss the Hammerhead 🦈 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:3.1%;background:#30c48d"></div></div></td><td class="views">46</td></tr><tr class="hid"><td class="rank">48</td><td class="title"><a href="https://youtube.com/shorts/G4vLZ3mXnew" target="_blank" rel="noopener">Who Is Hiding Under This Red Sand? 🦂 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:2.6%;background:#30c48d"></div></div></td><td class="views">39</td></tr><tr class="hid"><td class="rank">49</td><td class="title"><a href="https://youtube.com/shorts/ANwrPTqRNCk" target="_blank" rel="noopener">How Many Pours Until the Horns? 🐏 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:2.3%;background:#30c48d"></div></div></td><td class="views">35</td></tr><tr class="hid"><td class="rank">50</td><td class="title"><a href="https://youtube.com/shorts/AFHrAJrcVuc" target="_blank" rel="noopener">Lightning Armor Hero Thrusts His Fist to the Sky in Sand ⚡ #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:2.3%;background:#30c48d"></div></div></td><td class="views">34</td></tr><tr class="hid"><td class="rank">51</td><td class="title"><a href="https://youtube.com/shorts/-QByRy9fH-c" target="_blank" rel="noopener">🌸 Iron Bloom Sand Art Reveal 🌿 So Satisfying! #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:2.1%;background:#30c48d"></div></div></td><td class="views">32</td></tr><tr class="hid"><td class="rank">52</td><td class="title"><a href="https://youtube.com/shorts/odkrKqYA4sE" target="_blank" rel="noopener">This Phoenix Hero Punches Forward in Teal Sand 🔥 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:1.9%;background:#30c48d"></div></div></td><td class="views">28</td></tr><tr class="hid"><td class="rank">53</td><td class="title"><a href="https://youtube.com/shorts/teMmPUhdPcE" target="_blank" rel="noopener">🗡️ Cobalt Lancer Sand Art 🔥 Watch the Glowing Blade Appear #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:1.7%;background:#30c48d"></div></div></td><td class="views">25</td></tr><tr class="hid"><td class="rank">54</td><td class="title"><a href="https://youtube.com/shorts/X6Q8GL8T08c" target="_blank" rel="noopener">Golden Sand Plants This Hero&#x27;s Hammer in the Ground 🔨 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:1.5%;background:#30c48d"></div></div></td><td class="views">23</td></tr><tr class="hid"><td class="rank">55</td><td class="title"><a href="https://youtube.com/shorts/BCf4etVWRZA" target="_blank" rel="noopener">Black Spots Arrive Last on This Cheetah 🐆 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:1.4%;background:#30c48d"></div></div></td><td class="views">21</td></tr><tr class="hid"><td class="rank">56</td><td class="title"><a href="https://youtube.com/shorts/GedDG0GVQJw" target="_blank" rel="noopener">This Owl Hero Only Appears at Midnight 🦉 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:1.3%;background:#30c48d"></div></div></td><td class="views">19</td></tr><tr class="hid"><td class="rank">57</td><td class="title"><a href="https://youtube.com/shorts/-Q0EqCENivc" target="_blank" rel="noopener">Green Sand Builds a Lightning Hero ⚡ #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:1.3%;background:#30c48d"></div></div></td><td class="views">19</td></tr><tr class="hid"><td class="rank">58</td><td class="title"><a href="https://youtube.com/shorts/55EldSmDjg8" target="_blank" rel="noopener">Turquoise Sand Builds an Ocean Archer With a Fist on His Hip 🏹 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:1.1%;background:#30c48d"></div></div></td><td class="views">17</td></tr><tr class="hid"><td class="rank">59</td><td class="title"><a href="https://youtube.com/shorts/UOiXjolZNbo" target="_blank" rel="noopener">This Spiral Hero Starts as a Pencil Sketch #satisfying #art #shorts</a><div class="bar"><div class="fill" style="width:1.1%;background:#30c48d"></div></div></td><td class="views">17</td></tr><tr class="hid"><td class="rank">60</td><td class="title"><a href="https://youtube.com/shorts/2V91GQMvXJM" target="_blank" rel="noopener">Yellow Scales First, Then the Hood 🐍 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:0.9%;background:#30c48d"></div></div></td><td class="views">14</td></tr><tr class="hid"><td class="rank">61</td><td class="title"><a href="https://youtube.com/shorts/u7LyXDByoOU" target="_blank" rel="noopener">Pink Sand Lifts This Fox Hero&#x27;s Fists to the Sky 🦊✊ #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:0.8%;background:#30c48d"></div></div></td><td class="views">12</td></tr><tr class="hid"><td class="rank">62</td><td class="title"><a href="https://youtube.com/shorts/qNjUSe7S4Yc" target="_blank" rel="noopener">Giant Green Claw on a Magenta Hero 🦞 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:0.5%;background:#30c48d"></div></div></td><td class="views">8</td></tr><tr class="hid"><td class="rank">63</td><td class="title"><a href="https://youtube.com/shorts/8YbWhkUYd_U" target="_blank" rel="noopener">This Robot Hero Raises a Fist and Plants One on His Hip 🤖⚙️ #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:0.5%;background:#30c48d"></div></div></td><td class="views">8</td></tr><tr class="hid"><td class="rank">64</td><td class="title"><a href="https://youtube.com/shorts/iNWWWrtyUnE" target="_blank" rel="noopener">Tall Ears Rise After the Bright Green Suit 🦘 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:0.3%;background:#30c48d"></div></div></td><td class="views">4</td></tr><tr class="hid"><td class="rank">65</td><td class="title"><a href="https://youtube.com/shorts/GGXBqbMm5Rg" target="_blank" rel="noopener">Two Ivory Tusks Drop In After the Orchid Sand 🦭 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:0.3%;background:#30c48d"></div></div></td><td class="views">4</td></tr><tr class="hid"><td class="rank">66</td><td class="title"><a href="https://youtube.com/shorts/nbLscaB4VCs" target="_blank" rel="noopener">Big Bulging Eyes Hide Under Blue Sand 🐸 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:0.3%;background:#30c48d"></div></div></td><td class="views">4</td></tr><tr class="hid"><td class="rank">67</td><td class="title"><a href="https://youtube.com/shorts/JpG3WWzqfx0" target="_blank" rel="noopener">Mint Sand, Then a Pink Spiral Tail 🦎 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:0.2%;background:#30c48d"></div></div></td><td class="views">3</td></tr><tr class="hid"><td class="rank">68</td><td class="title"><a href="https://youtube.com/shorts/E1SFskFYQNc" target="_blank" rel="noopener">Rust-Orange Sand Reveals a Boar Warrior Ready to Fight 🐗🔥 #satisfying #sandart #shorts</a><div class="bar"><div class="fill" style="width:0.1%;background:#30c48d"></div></div></td><td class="views">2</td></tr></tbody></table><button class="more" data-toggle="tbl-ART">عرض كل المقاطع (68)</button></section>
+<section class="glass tbl rise" id="tbl-DAB"><h3><span class="tag" style="background:#0a84ff">DAB</span>Daily AI Brief<small>645 مشاهدة · 7 مشترك</small></h3><table><tbody><tr><td class="rank">1</td><td class="title"><a href="https://youtube.com/shorts/QazX1BvexvM" target="_blank" rel="noopener">🧠 Anthropic Claude Fable 5.2: what it is and what it costs #shorts</a><div class="bar"><div class="fill" style="width:100.0%;background:#0a84ff"></div></div></td><td class="views">142</td></tr><tr><td class="rank">2</td><td class="title"><a href="https://youtube.com/shorts/Bqx6xWYNkEE" target="_blank" rel="noopener">🤖 Mistral AI Mistral Large 4: what it is and what it costs #shorts</a><div class="bar"><div class="fill" style="width:60.6%;background:#0a84ff"></div></div></td><td class="views">86</td></tr><tr><td class="rank">3</td><td class="title"><a href="https://youtube.com/shorts/M2cXh955N7I" target="_blank" rel="noopener">🤖 Alibaba Qwen4-Max: what it is and what it costs #shorts</a><div class="bar"><div class="fill" style="width:41.5%;background:#0a84ff"></div></div></td><td class="views">59</td></tr><tr><td class="rank">4</td><td class="title"><a href="https://youtube.com/shorts/UDT8UsUJk0c" target="_blank" rel="noopener">🤖 Google Gemini 4 Neon: what it is and what it costs #shorts</a><div class="bar"><div class="fill" style="width:33.1%;background:#0a84ff"></div></div></td><td class="views">47</td></tr><tr><td class="rank">5</td><td class="title"><a href="https://youtube.com/shorts/Hg5xusNVnR0" target="_blank" rel="noopener">🤖 OpenAI GPT-6.2 Astra: what it is and what it costs #shorts</a><div class="bar"><div class="fill" style="width:31.0%;background:#0a84ff"></div></div></td><td class="views">44</td></tr><tr><td class="rank">6</td><td class="title"><a href="https://youtube.com/shorts/Fy0imb5uXLI" target="_blank" rel="noopener">🤖 I&#x27;m Instinct. I&#x27;m an AI. Watch what I do #shorts</a><div class="bar"><div class="fill" style="width:26.1%;background:#0a84ff"></div></div></td><td class="views">37</td></tr><tr><td class="rank">7</td><td class="title"><a href="https://youtube.com/shorts/dAH_YENT4No" target="_blank" rel="noopener">🤖 Anthropic Claude Opus 5.5: what it is and what it costs #shorts</a><div class="bar"><div class="fill" style="width:25.4%;background:#0a84ff"></div></div></td><td class="views">36</td></tr><tr><td class="rank">8</td><td class="title"><a href="https://youtube.com/shorts/v76S-I_AwMs" target="_blank" rel="noopener">📰 Google MedGemma 2: new open health AI model #shorts</a><div class="bar"><div class="fill" style="width:23.9%;background:#0a84ff"></div></div></td><td class="views">34</td></tr><tr><td class="rank">9</td><td class="title"><a href="https://youtube.com/shorts/TwGlxH84Vs4" target="_blank" rel="noopener">🤖 xAI Grok 4.7: what it is and what it costs #shorts</a><div class="bar"><div class="fill" style="width:21.1%;background:#0a84ff"></div></div></td><td class="views">30</td></tr><tr><td class="rank">10</td><td class="title"><a href="https://youtube.com/shorts/clZh1qI68k8" target="_blank" rel="noopener">🤖 Moonshot Kimi K3.1 Pro: what it is and what it costs #shorts</a><div class="bar"><div class="fill" style="width:17.6%;background:#0a84ff"></div></div></td><td class="views">25</td></tr><tr class="hid"><td class="rank">11</td><td class="title"><a href="https://youtube.com/shorts/6-dxIYOy0dA" target="_blank" rel="noopener">🤖 Moonshot Kimi K3.1 Pro: what it is and what it costs #shorts</a><div class="bar"><div class="fill" style="width:16.9%;background:#0a84ff"></div></div></td><td class="views">24</td></tr><tr class="hid"><td class="rank">12</td><td class="title"><a href="https://youtube.com/shorts/OQqmJBNBH1Y" target="_blank" rel="noopener">Amazon Ergo: what Amazon says it is #shorts</a><div class="bar"><div class="fill" style="width:14.1%;background:#0a84ff"></div></div></td><td class="views">20</td></tr><tr class="hid"><td class="rank">13</td><td class="title"><a href="https://youtube.com/shorts/cjHrieJxDRU" target="_blank" rel="noopener">Google Gemini 4 Live: what Google says it is #shorts</a><div class="bar"><div class="fill" style="width:12.7%;background:#0a84ff"></div></div></td><td class="views">18</td></tr><tr class="hid"><td class="rank">14</td><td class="title"><a href="https://youtube.com/shorts/YCxR0uQWf3U" target="_blank" rel="noopener">🤖 OpenAI GPT-6.2 Sol: what it is and what it costs #shorts</a><div class="bar"><div class="fill" style="width:9.2%;background:#0a84ff"></div></div></td><td class="views">13</td></tr><tr class="hid"><td class="rank">15</td><td class="title"><a href="https://youtube.com/shorts/uhANP12aXQk" target="_blank" rel="noopener">🤖 Amazon Ergo: size, speed and price #shorts</a><div class="bar"><div class="fill" style="width:8.5%;background:#0a84ff"></div></div></td><td class="views">12</td></tr><tr class="hid"><td class="rank">16</td><td class="title"><a href="https://youtube.com/shorts/29PR807FNmY" target="_blank" rel="noopener">NVIDIA Nemotron 4: what NVIDIA says it is #shorts</a><div class="bar"><div class="fill" style="width:4.9%;background:#0a84ff"></div></div></td><td class="views">7</td></tr><tr class="hid"><td class="rank">17</td><td class="title"><a href="https://youtube.com/shorts/iq696OWM6dI" target="_blank" rel="noopener">🐋 DeepSeek V4.1 Flash: what it is and what it costs #shorts</a><div class="bar"><div class="fill" style="width:4.9%;background:#0a84ff"></div></div></td><td class="views">7</td></tr><tr class="hid"><td class="rank">18</td><td class="title"><a href="https://youtube.com/shorts/TDkKSyCAHUM" target="_blank" rel="noopener">⚡ Work hack: start your morning with a ChatGPT dot #shorts</a><div class="bar"><div class="fill" style="width:1.4%;background:#0a84ff"></div></div></td><td class="views">2</td></tr><tr class="hid"><td class="rank">19</td><td class="title"><a href="https://youtube.com/shorts/kq8ho4t3XPg" target="_blank" rel="noopener">💡 Get money back on purchases with a ChatGPT dot #shorts</a><div class="bar"><div class="fill" style="width:1.4%;background:#0a84ff"></div></div></td><td class="views">2</td></tr></tbody></table><button class="more" data-toggle="tbl-DAB">عرض كل المقاطع (19)</button></section>
+<section class="glass tbl rise" id="tbl-LK"><h3><span class="tag" style="background:#bf5af2">LK</span>ليه كدا؟<small>588 مشاهدة · 1 مشترك</small></h3><table><tbody><tr><td class="rank">1</td><td class="title"><a href="https://youtube.com/shorts/nHRjROuFlX4" target="_blank" rel="noopener">ليه في اليابان ماكينة بيع لكل ٢٣ شخص؟ 🥤 #shorts</a><div class="bar"><div class="fill" style="width:100.0%;background:#bf5af2"></div></div></td><td class="views">212</td></tr><tr><td class="rank">2</td><td class="title"><a href="https://youtube.com/shorts/zR7Fy82P_Bo" target="_blank" rel="noopener">ليه سويسرا فيها ٣٧٠ ألف ملجأ نووي؟ ☢️ #shorts</a><div class="bar"><div class="fill" style="width:63.2%;background:#bf5af2"></div></div></td><td class="views">134</td></tr><tr><td class="rank">3</td><td class="title"><a href="https://youtube.com/shorts/hM1hfbJJy1s" target="_blank" rel="noopener">ليه التركي يشرب ٤ كاسات شاي باليوم؟ 🍵 #shorts</a><div class="bar"><div class="fill" style="width:50.9%;background:#bf5af2"></div></div></td><td class="views">108</td></tr><tr><td class="rank">4</td><td class="title"><a href="https://youtube.com/shorts/GmS9-47NN3g" target="_blank" rel="noopener">ليه الآيسلنديين يهدون كتب بالكريسماس؟ 📚 #shorts</a><div class="bar"><div class="fill" style="width:44.8%;background:#bf5af2"></div></div></td><td class="views">95</td></tr><tr><td class="rank">5</td><td class="title"><a href="https://youtube.com/shorts/b9gb8q3CNgc" target="_blank" rel="noopener">ليه في هولندا دراجات أكثر من الناس؟ 🚲 #shorts</a><div class="bar"><div class="fill" style="width:10.4%;background:#bf5af2"></div></div></td><td class="views">22</td></tr><tr><td class="rank">6</td><td class="title"><a href="https://youtube.com/shorts/d8oY-SWRMbY" target="_blank" rel="noopener">ليه الفنلندي عنده ساونا أكثر من أي شي؟ 🧖 #shorts</a><div class="bar"><div class="fill" style="width:8.0%;background:#bf5af2"></div></div></td><td class="views">17</td></tr><tr><td class="rank">7</td><td class="title"><a href="https://youtube.com/shorts/p5NqNj2ZX5A" target="_blank" rel="noopener">ليه السويديين عندهم استراحة قهوة اسمها فيكا؟ ☕ #shorts</a><div class="bar"><div class="fill" style="width:0.0%;background:#bf5af2"></div></div></td><td class="views">0</td></tr></tbody></table></section>
+
+    </section>
+    <footer>الأرقام من بيانات يوتيوب العامة وتتحدث كل ساعة · <a href="classic.html">النسخة السابقة</a></footer>
+  </main>
+</div>
+<script>
+(function(){
+var D={"now": "01:59", "tot": {"views": 46314, "subs": 23, "dviews": -51, "dsubs": 0, "pub": 0}, "best": {"title": "Sand Painting Reveal: Desert Hawk Hero 🦅 #satisfying #sandart #shorts", "views": 1500, "ch": "Satisfying Art Studio"}, "ch": [{"name": "Impossible Engineering", "code": "IE EN", "alias": ["en", "english", "انجليزي", "الانجليزي", "الإنجليزي", "impossible", "ie en"], "views": 3051, "subs": 2, "vids": 35, "dviews": 6, "dsubs": 0, "pub": 0, "top": {"title": "Where did the dirt from the Channel Tunnel go? 🚇⛰️ #shorts", "views": 1400}}, {"name": "هندسة المستحيل", "code": "IE AR", "alias": ["ar", "arabic", "عربي", "العربي", "هندسة", "ie ar"], "views": 99, "subs": 2, "vids": 36, "dviews": 1, "dsubs": 0, "pub": 0, "top": {"title": "كم ساعة مثل ساعة برج مكة تغطي ملعب كرة قدم؟", "views": 10}}, {"name": "Satisfying Art Studio", "code": "ART", "alias": ["art", "satisfying", "sand", "ساتسفاينج", "رمل", "فن"], "views": 41931, "subs": 11, "vids": 68, "dviews": -160, "dsubs": 0, "pub": 0, "top": {"title": "Sand Painting Reveal: Desert Hawk Hero 🦅 #satisfying #sandart #shorts", "views": 1500}}, {"name": "Daily AI Brief", "code": "DAB", "alias": ["dab", "daily", "brief", "ai", "دايلي", "ديلي"], "views": 645, "subs": 7, "vids": 19, "dviews": 22, "dsubs": 0, "pub": 0, "top": {"title": "🧠 Anthropic Claude Fable 5.2: what it is and what it costs #shorts", "views": 142}}, {"name": "ليه كدا؟", "code": "LK", "alias": ["lk", "leh", "keda", "ليه", "كدا"], "views": 588, "subs": 1, "vids": 7, "dviews": 80, "dsubs": 0, "pub": 0, "top": {"title": "ليه في اليابان ماكينة بيع لكل ٢٣ شخص؟ 🥤 #shorts", "views": 212}}]};
+function f(n){return n.toLocaleString('en-US')}
+function s(n){return (n>0?'+':n<0?'−':'')+Math.abs(n).toLocaleString('en-US')}
+// count-up
+document.querySelectorAll('[data-n]').forEach(function(el){
+  var to=+el.dataset.n,t0=null;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!to)return;
+  function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/900),e=1-Math.pow(1-p,3);el.textContent=f(Math.round(to*e));if(p<1)requestAnimationFrame(step)}
+  el.textContent='0';requestAnimationFrame(step);
+});
+// grid stagger
+document.querySelectorAll('.gcells').forEach(function(g){g.querySelectorAll('.cell').forEach(function(c,i){c.style.setProperty('--i',i)})});
+// show more
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.more');if(!b)return;
+  var box=b.closest('.queue,.tbl');box.classList.toggle('open');
+  var open=box.classList.contains('open');
+  b.textContent=open?'إخفاء':(b.dataset.label||'عرض الكل');
+  if(!b.dataset.label)b.dataset.label=b.textContent;
+});
+document.querySelectorAll('.more').forEach(function(b){b.dataset.label=b.textContent});
+// nav highlight
+var links=[].slice.call(document.querySelectorAll('nav a'));
+var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+function onScroll(){var y=window.scrollY+140,cur=0;secs.forEach(function(el,i){if(el&&el.offsetTop<=y)cur=i});links.forEach(function(a,i){a.classList.toggle('on',i===cur)})}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+// ask box
+function norm(x){return x.toLowerCase().replace(/[ًٌٍَُِّْ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')}
+function findCh(q){var n=norm(q),hit=null;D.ch.forEach(function(c){c.alias.concat([c.name,c.code]).forEach(function(a){a=norm(a);if(a.length>1&&n.indexOf(a)>-1&&(!hit||a.length>hit.l))hit={c:c,l:a.length}})});return hit&&hit.c}
+function answer(q){
+  var n=norm(q),c=findCh(q),t=D.tot;
+  if(/اعلي|افضل|top|best|اكثر/.test(n)){
+    if(c&&c.top)return 'أعلى فيديو في <b>'+c.name+'</b>: «'+c.top.title+'» بـ <b>'+f(c.top.views)+'</b> مشاهدة.';
+    return 'أعلى فيديو عبر كل القنوات: «'+D.best.title+'» بـ <b>'+f(D.best.views)+'</b> مشاهدة ('+D.best.ch+').';
+  }
+  if(/نشر|منشور|published|فيديو/.test(n)&&/اليوم|today|نشر|منشور/.test(n)){
+    if(c)return c.name+': نُشر اليوم <b>'+c.pub+'</b> مقطع.';
+    return 'نُشر اليوم <b>'+t.pub+'</b> مقطع: '+D.ch.map(function(x){return x.code+' '+x.pub}).join(' · ')+'.';
+  }
+  if(/مشترك|sub/.test(n)){
+    if(c)return c.name+': <b>'+f(c.subs)+'</b> مشترك ('+(c.dsubs?s(c.dsubs):'بدون تغيير')+' اليوم).';
+    return 'إجمالي المشتركين <b>'+f(t.subs)+'</b> ('+(t.dsubs?s(t.dsubs):'بدون تغيير')+' اليوم): '+D.ch.map(function(x){return x.code+' '+x.subs}).join(' · ')+'.';
+  }
+  if(c)return '<b>'+c.name+'</b>: '+f(c.views)+' مشاهدة (صافي اليوم '+s(c.dviews)+')، '+f(c.subs)+' مشترك، '+f(c.vids)+' فيديو، نُشر اليوم '+c.pub+'.';
+  return 'ملخص اليوم حتى '+D.now+': صافي المشاهدات <b>'+s(t.dviews)+'</b>، نُشر <b>'+t.pub+'</b> مقطع، المشتركين <b>'+f(t.subs)+'</b>. '+D.ch.map(function(x){return x.code+' '+s(x.dviews)}).join(' · ')+'.';
+}
+var form=document.getElementById('ask'),inp=document.getElementById('q'),box=document.getElementById('answer');
+function run(q){if(!q.trim())return;box.innerHTML=answer(q);box.hidden=false;box.style.animation='none';void box.offsetWidth;box.style.animation=''}
+form.addEventListener('submit',function(e){e.preventDefault();run(inp.value)});
+document.querySelectorAll('.qchips button').forEach(function(b){b.addEventListener('click',function(){inp.value=b.dataset.q;run(b.dataset.q)})});
+})();
+
+</script>
 </body>
-</html>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  </html>
